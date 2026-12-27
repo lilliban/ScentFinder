@@ -45,7 +45,7 @@ function Barra({ percorso }: { percorso: string }) {
 export function App() {
   const [base, setC] = useState<Catalogo | null>(null), [boccette, setBoccette] = useState<Boccette>({}), [errore, setErrore] = useState(false), luogo = useLocation()
   const { aggiunti, benvenuto, senzaAccount } = useStato(), nuvola = useNuvola(), c = useMemo(() => base && incorpora(base, aggiunti), [base, aggiunti])
-  const avvia = () => { setErrore(false); Promise.all([carica(), apri()]).then(([x]) => { setC(x); avviaNuvola(); caricaBoccette().then(setBoccette) }).catch(() => setErrore(true)) }
+  const avvia = () => { setErrore(false); Promise.all([carica(), apri()]).then(([x]) => { setC(x); avviaNuvola(); caricaBoccette('boccette').then(a => { setBoccette(a); caricaBoccette('boccette-altre').then(b => setBoccette({ ...b, ...a })) }) }).catch(() => setErrore(true)) }
   useEffect(avvia, [])
   useEffect(() => { window.scrollTo(0, 0) }, [luogo.pathname])
   if (errore) return <main className="attesa"><h1 className="t3">Il catalogo non si è caricato</h1><p>Controlla la connessione e riprova. I tuoi voti sono al sicuro sul dispositivo.</p><button className="link" onClick={avvia}>Riprova</button></main>

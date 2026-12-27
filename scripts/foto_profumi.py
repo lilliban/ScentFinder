@@ -88,6 +88,9 @@ def main():
             fatti += 1; v[g] = [m[1], m[2], m[0]] if m else None
     FILE.write_text(json.dumps(dict(sorted(v.items())), ensure_ascii=False, indent=0), encoding='utf8')
     # Per il sito: indirizzo dell'immagine e pagina del negozio da cui viene.
-    (SITO/'boccette.json').write_text(json.dumps({g: x[:2] for g, x in sorted(v.items()) if x}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+    # Prima quelle che si vedono subito (novita' e profumi facili da trovare), le altre in un secondo file.
+    subito = {p[8] for f, m in (('novita', 0), ('profumi', 5)) for p in json.loads((SITO/(f+'.json')).read_text(encoding='utf8'))['profumi'] if p[9] >= m}
+    for nome, serve in (('boccette', True), ('boccette-altre', False)):
+        (SITO/(nome+'.json')).write_text(json.dumps({g: x[:2] for g, x in sorted(v.items()) if x and (g in subito) == serve}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     print('controllati', fatti, '| con foto', sum(bool(x) for x in v.values()), '| ottime', sum(bool(x) and x[2] >= 3.5 for x in v.values()), 'su', len(v))
 if __name__ == '__main__': main()

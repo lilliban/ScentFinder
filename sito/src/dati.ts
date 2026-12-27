@@ -50,7 +50,7 @@ let novita: Promise<Novita> | null = null
 export const caricaNovita = () => novita ??= fetch(import.meta.env.BASE_URL + 'dati/novita.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Novita> }).catch(e => { novita = null; throw e })
 /** gruppo -> [immagine, pagina del negozio da cui viene] */
 export type Boccette = Record<string, [string, string]>
-export const caricaBoccette = () => fetch(import.meta.env.BASE_URL + 'dati/boccette.json').then(r => r.ok ? r.json() as Promise<Boccette> : {}).catch(() => ({} as Boccette))
+export const caricaBoccette = (file: 'boccette' | 'boccette-altre') => fetch(`${import.meta.env.BASE_URL}dati/${file}.json`).then(r => r.ok ? r.json() as Promise<Boccette> : {}).catch(() => ({} as Boccette))
 let altri: Promise<Altri> | null = null
 /** Tutti gli altri profumi: file grande, si scarica solo quando cerchi quelli che hai gia'. */
 export const caricaAltri = () => altri ??= fetch(import.meta.env.BASE_URL + 'dati/altri.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Altri> }).catch(e => { altri = null; throw e })
