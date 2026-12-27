@@ -3,6 +3,8 @@ Si salva solo l'indirizzo dell'immagine e della pagina, non la foto. Se un negoz
 Uso: python scripts/foto_profumi.py [secondi massimi]"""
 import csv, gzip, hashlib, html, io, json, re, sys, threading, time, urllib.parse as U, urllib.request, collections as C, concurrent.futures as F
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from costruisci_catalogo import marca, norm
 try: from PIL import Image, ImageOps
 except ImportError: Image = None
 csv.field_size_limit(10**9)
@@ -62,6 +64,10 @@ def uno(g, urls):
         if c and max(c)[0] >= 3.9: break
     return g, max(c) if c else None
 
+def base(casa, nome):
+    m, n = marca(casa), norm(nome); m = {'thierrymugler': 'mugler'}.get(m, m); n = n[len(m):] if n.startswith(m) and len(n) > len(m) else n
+    return m+'/'+(re.sub(r'(donna|femei|damska|damski|pourfemme|femme|forwomen|women|woman|forher|ladies)$', '', n) or n)
+
 def prova(g, urls):
     try: return uno(g, urls)
     except Exception as e: print('salto', g, repr(e)[:80]); return g, 0
@@ -73,11 +79,12 @@ def main():
         for p in json.loads((SITO/(f+'.json')).read_text(encoding='utf8'))['profumi']:
             if p[9] < {'novita': 0, 'profumi': 1, 'altri': 2}[f]: continue
             per[p[0]] = p[8]; ordine.append((base+p[9], p[8]))
-    url = C.defaultdict(list)
+    url = C.defaultdict(list); gruppi = set(per.values())
     for r in csv.DictReader(gzip.open(D/'raw/perfumes.csv.gz', 'rt', encoding='utf8')):
-        if r['id'] in per:
+        g = base(r['house'], r['name'])   # "La Belle Donna" e "La Belle" sono la stessa boccetta
+        for k in {per.get(r['id']), g if g in gruppi else None} - {None}:
             for u in json.loads(r['source_urls'] or '[]'):
-                if 'riechtteuer' not in u and u not in url[per[r['id']]]: url[per[r['id']]].append(u)
+                if 'riechtteuer' not in u and u not in url[k]: url[k].append(u)
     for g in url: url[g].sort(key=lambda u: (bool(SCARTA.search(u)), '/products/' not in u, hashlib.md5((g+u).encode()).digest()))   # ordine sparso: il lavoro si divide tra i negozi
     fare = [g for g in dict.fromkeys(g for _, g in sorted(ordine, key=lambda x: -x[0])) if not v.get(g) and url[g]]
     fare.sort(key=lambda g: g in v)   # quelli gia' cercati senza successo si ritentano per ultimi
