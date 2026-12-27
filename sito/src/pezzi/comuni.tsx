@@ -1,8 +1,8 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useContext, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import type { Profumo } from '../dati'
-import { segnaposto } from '../contesto'
+import { FotoNegozi } from '../contesto'
 import { salvaFoto, togliFoto, useFoto } from '../memoria'
 
 export const DOLCE = [.22, 1, .36, 1] as const
@@ -16,9 +16,19 @@ export function Bottone({ pieno = false, children, onClick, piccolo, premuto, di
   )
 }
 
-export function FotoProfumo({ p, className = '' }: { p: Pick<Profumo, 'nome' | 'gruppo'>; className?: string }) {
-  const f = useFoto()[p.gruppo]
-  return <img className={`boccia ${f ? 'vera' : ''} ${className}`} src={f ?? segnaposto(p.gruppo)} alt={f ? `La boccetta di ${p.nome}` : ''} />
+const rotte = new Set<string>()
+/** La tua foto, altrimenti quella del negozio. Se non c'e' nessuna delle due si vede una sagoma vuota: mai la boccetta di un altro. */
+export function FotoProfumo({ p, className = '', grande = false }: { p: Pick<Profumo, 'nome' | 'gruppo'>; className?: string; grande?: boolean }) {
+  const mia = useFoto()[p.gruppo], negozio = useContext(FotoNegozi)[p.gruppo]?.[0], [, rifai] = useState(0)
+  if (mia) return <img className={`boccia vera ${className}`} src={mia} alt={`La boccetta di ${p.nome}`} />
+  if (negozio && !rotte.has(negozio)) return <img className={`boccia dal-negozio ${className}`} src={grande ? negozio.replace(/width=\d+/, 'width=700') : negozio.replace(/width=\d+/, 'width=300')} alt={`La boccetta di ${p.nome}`} loading={grande ? undefined : 'lazy'} decoding="async"
+    crossOrigin={negozio.includes('cdn.shopify.com') ? 'anonymous' : undefined} referrerPolicy="no-referrer" onError={() => { rotte.add(negozio); rifai(x => x + 1) }} />
+  return <span className={`boccia sagoma ${className}`} role="img" aria-label={`Foto di ${p.nome} non ancora trovata`}><svg viewBox="0 0 200 380"><path d="M88 70C88 130 20 190 20 275C20 340 50 372 100 372C150 372 180 340 180 275C180 190 112 130 112 70Z" /><circle cx="100" cy="28" r="20" /><path d="M87 48H113V70H87Z" /></svg></span>
+}
+/** Da dove viene la foto. */
+export function FonteFoto({ p }: { p: Pick<Profumo, 'gruppo'> }) {
+  const mia = useFoto()[p.gruppo], x = useContext(FotoNegozi)[p.gruppo]
+  return mia || !x ? null : <a className="piccolo-testo tenue" href={x[1]} target="_blank" rel="noreferrer">Foto di {new URL(x[1]).hostname.replace(/^www\./, '')}</a>
 }
 
 export function ScattaFoto({ p }: { p: Pick<Profumo, 'nome' | 'gruppo'> }) {

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { motion } from 'motion/react'
 import { doveSiSente, esito, insieme } from '../logica'
-import { chiaveNota, fotoNota, maiuscola, useDati, useLargo, useScoperti, type Provato } from '../contesto'
+import { chiaveNota, fotoNota, miniNota, maiuscola, useDati, useLargo, useScoperti, type Provato } from '../contesto'
 import { CURIOSITA } from '../curiosita'
 import { Bottone, DOLCE, Entra, Scheda } from '../pezzi/comuni'
 import { useIdPulito } from '../pezzi/Boccetta'
@@ -27,8 +27,8 @@ export function Erbario() {
       {profumi.length > 0 && <section><h2 className="t3">Profumi</h2><div className="schede">{profumi.map(p => <Scheda key={p.id} p={p} stato={provati.has(p.id) ? 'provato' : undefined} />)}</div></section>}
       <section>{(q || scoperti.length > 0) && note.length > 0 && <h2 className="t3">Ingredienti</h2>}
         {q && !note.length && !profumi.length && <p className="tenue">Nessun risultato per «{cerca}». Prova con un altro nome.</p>}
-        <div className="fiori">{note.map((n, i) => { const u = fotoNota(n.nome); return (
-          <motion.div key={n.i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * .035, duration: .5, ease: DOLCE }}>
+        <div className="fiori">{note.map((n, i) => { const u = miniNota(n.nome); return (
+          <motion.div key={n.i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * .02, duration: .35, ease: DOLCE }}>
             <Link to={`/erbario/${encodeURIComponent(n.nome)}`}>{u ? <img src={u} alt="" loading="lazy" /> : <span className="vuota" />}<span className="nota-t">{n.nome}</span><span className="piccolo-testo tenue">{mie.has(n.i) ? 'già incontrato' : `${n.q.toLocaleString('it')} profumi`}</span></Link></motion.div>) })}</div>
       </section>
     </div>
@@ -69,7 +69,7 @@ export function Ingrediente() {
     <div className="ingrediente">
       {largo && u && soci.length > 1 ? <div className="pagina larga duo"><div>{intro}<p className="tenue">Nel ventaglio, gli ingredienti che lo accompagnano più spesso. Scegline uno per aprirlo.</p></div><Ventaglio key={nome} foto={u} soci={soci} /></div>
         : <>{u && <motion.img className="fiore" src={u} alt={nome} initial={{ scale: 1.08, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.1, ease: DOLCE }} />}<div className="pagina">{intro}
-          {soci.length > 0 && <Entra><h2 className="t3">Sta spesso con</h2><div className="tondi">{soci.map(s => <Link key={s.nome} to={`/erbario/${encodeURIComponent(s.nome)}`}><img src={s.url} alt="" /><span className="piccolo-testo">{s.nome}</span></Link>)}</div></Entra>}</div></>}
+          {soci.length > 0 && <Entra><h2 className="t3">Sta spesso con</h2><div className="tondi">{soci.map(s => <Link key={s.nome} to={`/erbario/${encodeURIComponent(s.nome)}`}><img src={miniNota(s.nome)!} alt="" loading="lazy" /><span className="piccolo-testo">{s.nome}</span></Link>)}</div></Entra>}</div></>}
       <div className={'pagina' + (largo ? ' larga' : '')}>
         {miei.length > 0 && <Entra><h2 className="t3">Dove lo hai già sentito</h2><div className="schede">{miei.map(s => <Scheda key={s.p.id} p={s.p} stato={COME[esito(s.prova)!]} />)}</div></Entra>}
         {altri.length > 0 && <Entra><h2 className="t3">{miei.length ? 'Altri profumi' : 'Profumi'} con {nome}</h2>

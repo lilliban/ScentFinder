@@ -19,14 +19,15 @@ export function Oggi() {
     <div className="oggi">
       <motion.img className="fiore" src={urlFoto(k)} alt={f.nome} initial={{ scale: 1.08, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.2, ease: DOLCE }} />
       <div className="sotto">
-        <h1 className="t1">{f.nome}</h1>
-        <p className="curiosita">{f.testo}</p>
+        <h1 className="t1">Prova un profumo</h1>
+        <p className="curiosita">Ti dico io quale cercare in negozio. Tu lo annusi e lo voti, il giorno dopo scopri cosa c’è dentro.</p>
         <div className="azioni">
           {nuove.length > 0 && <Bottone onClick={() => vai(`/profumo/${encodeURIComponent(nuove[0].profumo)}`)}>Scopri {nome(nuove[0].profumo)}</Bottone>}
-          {daVotare && <Bottone onClick={() => vai('/vota/' + daVotare.id)}>Vota {nome(daVotare.profumo)}</Bottone>}
+          {daVotare && <Bottone onClick={() => vai('/vota/' + daVotare.id)}>Risenti e vota {nome(daVotare.profumo)}</Bottone>}
           <p className="piccolo-testo tenue centro">{resta > 0 ? `Oggi puoi ancora provarne ${resta}` : 'Per oggi basta così: dopo tre profumi il naso si stanca.'}</p>
-          <Bottone pieno disabled={resta <= 0} onClick={() => vai('/test')}>Testa un nuovo profumo</Bottone>
+          <Bottone pieno disabled={resta <= 0} onClick={() => vai('/test')}>Trova il profumo da provare</Bottone>
         </div>
+        <p className="piccolo-testo tenue nota-foto"><span className="medio">{f.nome}.</span> {f.testo}</p>
       </div>
     </div>
   )

@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { caricaNovita, type Catalogo, type Novita, type Profumo } from './dati'
+import { caricaNovita, type Boccette, type Catalogo, type Novita, type Profumo } from './dati'
 import { rivelata, type Prova } from './logica'
 import { adesso, useStato } from './memoria'
 import dati from './foto.json'
 
 export const Dati = createContext<Catalogo>(null!)
+export const FotoNegozi = createContext<Boccette>({})
 export const useDati = () => useContext(Dati)
 
 export function useOra() {
@@ -34,15 +35,12 @@ export const CREDITI = dati.foto as Record<string, Credito>
 const NOTE = dati.note as Record<string, string>
 const base = import.meta.env.BASE_URL + 'foto/'
 export const urlFoto = (k: string) => `${base}${k}.webp`
+export const urlMini = (k: string) => `${base}mini/${k}.webp`
+/** Versione piccola, per griglie e tondi. */
+export const miniNota = (nome: string): string | null => NOTE[nome] ? urlMini(NOTE[nome]) : null
 export const fotoNota = (nome: string): string | null => NOTE[nome] ? urlFoto(NOTE[nome]) : null
 export const chiaveNota = (nome: string) => NOTE[nome] as string | undefined
 
-const FISSE: Record<string, number> = { 'dior/jadore': 5, 'chanel/cocomademoiselle': 6, 'givenchy/linterdit': 4, 'guerlain/mitsouko': 1 }
-/** Boccetta illustrativa finche' non c'e' una foto vera: sempre la stessa per lo stesso profumo. */
-export function segnaposto(gruppo: string) {
-  let h = 0; for (const x of gruppo) h = (h * 31 + x.charCodeAt(0)) >>> 0
-  return urlFoto('boccetta' + (FISSE[gruppo] ?? [1, 4, 5, 6][h % 4]))
-}
 export const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 export const orario = (t: number) => new Date(t).toLocaleTimeString('it', { hour: '2-digit', minute: '2-digit' })
 export const elenco = (x: string[]) => x.length < 2 ? x.join('') : x.slice(0, -1).join(', ') + ' e ' + x[x.length - 1]

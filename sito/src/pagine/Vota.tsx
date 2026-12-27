@@ -5,6 +5,7 @@ import { DOPO, NOME_TAPPA, rivelata, tappaAperta, type Sento, type Voto } from '
 import { adesso, cambiaProva, useStato } from '../memoria'
 import { orario, urlFoto, useDati, useOra } from '../contesto'
 import { Boccetta } from '../pezzi/Boccetta'
+import { Ricordamelo } from '../pezzi/Promemoria'
 import { LIVELLI, QuantoPiace } from '../pezzi/QuantoPiace'
 import { Bottone, DOLCE, FotoProfumo } from '../pezzi/comuni'
 
@@ -38,6 +39,7 @@ export function Vota() {
             <Boccetta livello={LIVELLI[piace! - 1]} larga={104} onda durata={1.3} />
             <p className="t3">Voto salvato</p>
             <p className="tenue">{dopo ? `Riprova a sentirlo alle ${orario(dopo)}.` : 'Domani alle 9:00 scopri i suoi ingredienti.'}</p>
+            {dopo && <Ricordamelo prova={pr} p={p} />}
             <Bottone pieno onClick={() => vai('/voti')}>Vai ai voti</Bottone>
           </motion.div>
         ) : passo === 0 ? (

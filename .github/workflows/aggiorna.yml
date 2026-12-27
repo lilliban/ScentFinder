@@ -3,7 +3,7 @@
 name: Aggiorna profumi
 on:
   schedule: [{ cron: '37 6 * * *' }]
-  workflow_dispatch:
+  workflow_dispatch: { inputs: { secondi: { description: 'Secondi per cercare le foto', default: '600' } } }
 permissions: { contents: write }
 concurrency: aggiorna
 jobs:
@@ -18,7 +18,7 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: sito/package-lock.json }
       - run: python scripts/aggiorna.py
         env: { GITHUB_TOKEN: '${{ github.token }}' }
-      - run: pip install --quiet pillow && python scripts/foto_profumi.py 600
+      - run: pip install --quiet pillow && python scripts/foto_profumi.py ${{ inputs.secondi || '600' }}
       - run: npm ci && npm test && npm run build
         working-directory: sito
       - name: Autore dei commit

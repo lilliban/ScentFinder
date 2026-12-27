@@ -1,4 +1,5 @@
 import type { Extra } from './dati'
+import type { Negozio } from './negozi'
 import { TAPPE, type Prova } from './logica'
 
 export interface Stato {
@@ -8,9 +9,9 @@ export interface Stato {
   /** ultima modifica di ogni foto; via = tolta */
   foto: Record<string, { t: number; via?: boolean }>
   /** restano solo su questo dispositivo */
-  proprietario: string | null; senzaAccount: boolean; novitaViste: number
+  proprietario: string | null; senzaAccount: boolean; novitaViste: number; negozio: Negozio | null
 }
-export const VUOTO: Stato = { versione: 1, prove: [], nonTrovati: [], proposta: null, aggiunti: [], benvenuto: false, tolti: {}, foto: {}, proprietario: null, senzaAccount: false, novitaViste: 0 }
+export const VUOTO: Stato = { versione: 1, prove: [], nonTrovati: [], proposta: null, aggiunti: [], benvenuto: false, tolti: {}, foto: {}, proprietario: null, senzaAccount: false, novitaViste: 0, negozio: null }
 
 const ordine = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
 const uguali = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
@@ -41,9 +42,9 @@ export function fondi(a: Stato, b: Stato): Stato {
   return {
     versione: 1, prove, nonTrovati: [...new Set([...a.nonTrovati, ...b.nonTrovati])].sort(ordine), aggiunti: [...extra.values()].sort((x, y) => ordine(x.riga[0], y.riga[0])),
     benvenuto: a.benvenuto || b.benvenuto, tolti: chiavi(tolti), foto: chiavi(foto),
-    proposta, proprietario: a.proprietario, senzaAccount: a.senzaAccount, novitaViste: a.novitaViste,
+    proposta, proprietario: a.proprietario, senzaAccount: a.senzaAccount, novitaViste: a.novitaViste, negozio: a.negozio,
   }
 }
 /** Cio' che va online: senza le parti che riguardano solo il dispositivo. */
-export const daSalvare = (s: Stato): Stato => ({ ...fondi({ ...s, proposta: null }, VUOTO), proprietario: null, senzaAccount: false, novitaViste: 0 })
+export const daSalvare = (s: Stato): Stato => ({ ...fondi({ ...s, proposta: null }, VUOTO), proprietario: null, senzaAccount: false, novitaViste: 0, negozio: null })
 export const stessoStato = (a: Stato, b: Stato) => uguali(daSalvare(a), daSalvare(b))

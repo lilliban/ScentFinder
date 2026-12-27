@@ -41,6 +41,10 @@ npm run build    # versione da pubblicare, in sito/dist
 - Per provare la scheda del giorno dopo senza aspettare, con `npm run dev`: `sessionStorage.setItem('avanti', '24')` nella console e ricaricare.
 - Autori e licenze delle foto: `sito/src/foto.json`, mostrati nella pagina Fonti.
 
+## Foto delle boccette
+
+`scripts/foto_profumi.py` prende la foto dalla pagina prodotto che la fonte collega a ogni profumo e salva in `data/boccette.json` solo gli indirizzi (immagine e pagina). Preferisce sfondo bianco e boccetta senza scatola. Se la foto manca, il sito mostra una sagoma vuota. Le marche per tipo di profumeria sono in `sito/src/negozi.ts`.
+
 ## Aggiornamento e novita'
 
 `python scripts/aggiorna.py` scarica l'ultima versione della fonte, la controlla e rigenera catalogo e dati del sito; se qualcosa non torna rimette la versione di prima. Su GitHub lo fa ogni notte `.github/workflows/aggiorna.yml`.

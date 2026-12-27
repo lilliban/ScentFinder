@@ -107,19 +107,19 @@ function pesca<T>(x: T[], peso: (t: T) => number, caso: () => number): T {
   return x[x.length - 1]
 }
 
-export function prossimo(c: Catalogo, tutte: Prova[], nonTrovati: string[], caso: () => number = Math.random): { profumo: Profumo; motivo: Motivo } | null {
+export function prossimo(c: Catalogo, tutte: Prova[], nonTrovati: string[], caso: () => number = Math.random, qui: (p: Profumo) => boolean = () => true): { profumo: Profumo; motivo: Motivo } | null {
   const prove = tutte.filter(p => p.motivo !== 'ricordo'), ricordi = daRiascoltare(c, tutte)
   const fatti = new Set(tutte.map(p => c.per.get(p.profumo)?.gruppo)), no = new Set(nonTrovati.map(i => c.per.get(i)?.gruppo))
   const fam = famiglie(c, prove), i = prove.length
   // Chi compra un profumo sceglie quasi sempre cio' che gia' conosce: quelli tuoi riducono poco l'esplorazione.
   const miei = prove.filter(p => p.motivo === 'mio').length, esperienza = i - miei * 2 / 3
   // Un ricordo ogni tre prove: abbastanza per verificarlo, senza rubare spazio alle scoperte.
-  const test = prove.filter(p => p.motivo !== 'mio'), aspetta = ricordi.map(p => c.per.get(p.profumo)!).filter(p => !no.has(p.gruppo))
+  const test = prove.filter(p => p.motivo !== 'mio'), aspetta = ricordi.map(p => c.per.get(p.profumo)!).filter(p => !no.has(p.gruppo) && qui(p))
   if (aspetta.length && test.length - 1 - test.findLastIndex(p => p.motivo === 'riascolto') >= 2) return { profumo: aspetta.sort((a, b) => b.negozi - a.negozi)[0], motivo: 'riascolto' }
   // Prima i profumi presenti in tanti negozi; si allarga solo quando finiscono.
   let pool: Profumo[] = []
   for (const min of [5, 3, 1]) {
-    pool = c.profumi.filter(p => p.negozi >= min && !fatti.has(p.gruppo) && !no.has(p.gruppo) && freno(fam[p.fam]) > 0)
+    pool = c.profumi.filter(p => p.negozi >= min && qui(p) && !fatti.has(p.gruppo) && !no.has(p.gruppo) && freno(fam[p.fam]) > 0)
     if (pool.length >= 20) break
   }
   if (!pool.length) return null

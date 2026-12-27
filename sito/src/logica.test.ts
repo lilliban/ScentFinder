@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { cerca, costruisci, estrai, incorpora, type Altri } from './dati'
+import { inNegozio, siTrova } from './negozi'
+import { calendario } from './pezzi/Promemoria'
 import { daRiascoltare, noteAmate, esito, famiglie, freno, giudizio, insieme, opposto, prossimo, rivelata, rivelazione, piuVicino, simili, tappaAperta, type Prova } from './logica'
 
 const c = costruisci(JSON.parse(readFileSync(new URL('../public/dati/profumi.json', import.meta.url), 'utf8')))
@@ -123,5 +125,18 @@ describe('ricordi e note amate', () => {
     expect(noteAmate(c, [prova(a.id, 5)], n => n)).toEqual([])
     const comune = c.profumi.find(p => p.id !== a.id && p.tutte.some(n => a.tutte.includes(n)))!
     expect(noteAmate(c, [prova(a.id, 1), prova(comune.id, 1, 1)], n => n).every(n => n.v < 0)).toBe(true); expect(b.id).not.toBe(a.id)
+  })
+})
+
+describe('negozi e promemoria', () => {
+  it('propone solo marche del tipo di negozio scelto', () => {
+    const r = seme(5)
+    for (const n of ['commerciale', 'nicchia', 'arabi'] as const) { const prove: Prova[] = []; for (let i = 0; i < 25; i++) { const x = prossimo(c, prove, [], r, inNegozio(n))!; expect(siTrova(n, x.profumo.marca), `${n} ${x.profumo.marca}`).toBe(true); prove.push(prova(x.profumo.id, 3, i)) } }
+    expect(siTrova('commerciale', 'Montale')).toBe(false); expect(siTrova('nicchia', 'Montale')).toBe(true); expect(siTrova('commerciale', 'Lancôme')).toBe(true)
+  })
+  it('il calendario ha solo gli avvisi ancora utili', () => {
+    const p = prova(c.profumi[0].id, 4), x = calendario(p, { nome: 'Sì, Passione', marca: 'Armani' }, T0 + ORA, 'https://x')!
+    expect(x.match(/BEGIN:VEVENT/g)).toHaveLength(2); expect(x).toContain('SUMMARY:Risenti Sì\\, Passione e votalo'); expect(x).toContain('DTSTART:' + new Date(T0 + 2 * ORA).toISOString().slice(0, 19).replace(/[-:]/g, '') + 'Z')
+    expect(calendario(p, { nome: 'a', marca: 'b' }, T0 + 3 * ORA, '')!.match(/BEGIN:VEVENT/g)).toHaveLength(1); expect(calendario(p, { nome: 'a', marca: 'b' }, T0 + 7 * ORA, '')).toBeNull()
   })
 })

@@ -1,799 +1,799 @@
 {
- "foto": {
-  "agrumi": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "ambra": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "arancia": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "cioccolato": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "cocco": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "erbe": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "fava-tonka": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "fiori-d-arancio": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "gelsomino": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "iris": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "lavanda": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "legno-di-cedro": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "muschio-di-quercia": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "muschio": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "note-marine": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "patchouli": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "pesca": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "rosa": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "sandalo": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "spezie": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "vaniglia": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "vetiver": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "ylang-ylang": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "zenzero": {
-   "autore": "Immagine generata con AI",
-   "licenza": "",
-   "pagina": "",
-   "ai": true
-  },
-  "bergamotto": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_-_whole_and_slice.jpg"
-  },
-  "mandarino": {
-   "autore": "4028mdk09",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_April_2013_Nordbaden.JPG"
-  },
-  "mughetto": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg"
-  },
-  "limone": {
-   "autore": "Elena Chochkova",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:P1030323.JPG"
-  },
-  "ribes-nero": {
-   "autore": "Jerzy Opioła",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ribes_nigrum_a1.JPG"
-  },
-  "pera": {
-   "autore": "Keith Weller",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pears.jpg"
-  },
-  "tuberosa": {
-   "autore": "SKsiddhartthan",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Tuberose_flower.jpg"
-  },
-  "pepe-rosa": {
-   "autore": "John Phelan",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pink_Peppercorns,_Penzeys_Spices,_Arlington_Heights_MA.jpg"
-  },
-  "violetta": {
-   "autore": "Fritz Geller-Grimm",
-   "licenza": "CC BY-SA 2.5",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Viola_odorata_fg01.JPG"
-  },
-  "peonia": {
-   "autore": "Taken by Fanghong",
-   "licenza": "CC BY 2.5",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:PaeoniaSuffruticosa7.jpg"
-  },
-  "lampone": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Raspberries_(Rubus_idaeus).jpg"
-  },
-  "fresia": {
-   "autore": "The original uploader was Jeantosti at English Wikipedia.",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Freesia.jpg"
-  },
-  "pompelmo": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg"
-  },
-  "gardenia": {
-   "autore": "Adriel anv00",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_flower_Argentina.jpg"
-  },
-  "magnolia": {
-   "autore": "William (Ned) Friedman",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Magnolia_sieboldii_flower_1.jpg"
-  },
-  "benzoino": {
-   "autore": "Wibowo Djatmiko (Wie146)",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Kemenyan_110112-11054_tdp.jpg"
-  },
-  "eliotropio": {
-   "autore": "Photo (c)2006 Derek Ramsey (Ram-Man)",
-   "licenza": "CC BY-SA 2.5",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Heliotropium_arborescens_%27Mini_Marine%27_Heliotrope_Flower_2500px.jpg"
-  },
-  "orchidea": {
-   "autore": "Rohit Naniwadekar",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg"
-  },
-  "litchi": {
-   "autore": "B.navez",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Litchi_chinensis_fruits.JPG"
-  },
-  "mela": {
-   "autore": "fir0002  flagstaffotos [at] gmail.com\n\t\tCanon 20D + Sigma 150mm f/2.8",
-   "licenza": "GFDL 1.2",
-   "licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg"
-  },
-  "incenso": {
-   "autore": "snotch",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Frankincense_2005-12-31.jpg"
-  },
-  "cannella": {
-   "autore": "Simon A. Eugster",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg"
-  },
-  "ananas": {
-   "autore": "Suniltg at Malayalam Wikipedia",
-   "licenza": "CC BY 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg"
-  },
-  "caramello": {
-   "autore": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Caramel-2.jpg"
-  },
-  "cardamomo": {
-   "autore": "Silar",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:02017_0119_Kardamom,_Winter_in_den_Beskiden.jpg"
-  },
-  "zafferano": {
-   "autore": "Shaharbano",
-   "licenza": "CC BY 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Saffron_-_premium_spice.jpg"
-  },
-  "geranio": {
-   "autore": "Didier Descouens",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:(MHNT)_Pelargonium_graveolens_flower_and_leaves.jpg"
-  },
-  "giglio": {
-   "autore": "Zachi Evenor",
-   "licenza": "CC BY 2.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:ShoshanTzachor-2-wiki-Zachi-Evenor.jpg"
-  },
-  "miele": {
-   "autore": "Scott Bauer, USDA ARS",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg"
-  },
-  "osmanto": {
-   "autore": "Laitr Keiows",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Osmanthus_fragrans_(orange_flowers).jpg"
-  },
-  "prugna": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole,_halved_and_slice.jpg"
-  },
-  "ambra-grigia": {
-   "autore": "Wmpearl",
-   "licenza": "CC0",
-   "licenzaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ambergris,_Skagway_Museum.JPG"
-  },
-  "loto": {
-   "autore": "T.Voekler",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Sacred_lotus_Nelumbo_nucifera.jpg"
-  },
-  "mimosa": {
-   "autore": "Eugene Zelenko (talk · contribs)",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata-1.jpg"
-  },
-  "fragola": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
-  },
-  "albicocca": {
-   "autore": "Fir0002",
-   "licenza": "GFDL 1.2",
-   "licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Apricot_and_cross_section.jpg"
-  },
-  "caprifoglio": {
-   "autore": "Meneerke bloem",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Lonicera_caprifolium002.jpg"
-  },
-  "pepe": {
-   "autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg"
-  },
-  "oud": {
-   "autore": "Hafizmuar at English Wikipedia",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Agarwood.jpg"
-  },
-  "mandorla": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
-  },
-  "labdano": {
-   "autore": "Alvesgaspar",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cistus_April_2017-2.jpg"
-  },
-  "garofano": {
-   "autore": "草花写真館",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg"
-  },
-  "caffe": {
-   "autore": "MarkSweep",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"
-  },
-  "chiodi-di-garofano": {
-   "autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg"
-  },
-  "cacao": {
-   "autore": "Photo by Medicaster.",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG"
-  },
-  "ciclamino": {
-   "autore": "Hanay",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Yagur_%E2%80%93_Nesher,_the_Green_Path_%E2%80%93_Mount_Carmel_016.JPG"
-  },
-  "noce-moscata": {
-   "autore": "Herusutimbul",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Biji_Pala_Bubuk.jpg"
-  },
-  "ninfea": {
-   "autore": "Fernando Losada Rodríguez",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Nymphaea_alba.001_-_Breendonk.jpg"
-  },
-  "mora": {
-   "autore": "Ragesoss",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ripe,_ripening,_and_green_blackberries.jpg"
-  },
-  "frangipane": {
-   "autore": "Varun Pabrai",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Plumeria_rubra-4.JPG"
-  },
-  "mango": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
-  },
-  "rabarbaro": {
-   "autore": "Dieter Weber (User:Uellue)",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Rheum_rhabarbarum.2006-04-27.uellue.jpg"
-  },
-  "ciliegia": {
-   "autore": "spurekar",
-   "licenza": "CC BY 2.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cherry_season_(48216568227).jpg"
-  },
-  "narciso": {
-   "autore": "",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Narcissus_poeticus_subsp._radiiflorus.1658.jpg"
-  },
-  "coriandolo": {
-   "autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"
-  },
-  "frutto-della-passione": {
-   "autore": "Unknown authorUnknown author",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Passiflora_edulis_forma_flavicarpa.jpg"
-  },
-  "galbano": {
-   "autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ferula_gummosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-205.jpg"
-  },
-  "melagrana": {
-   "autore": "Augustus Binu : flickr",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
-  },
-  "marshmallow": {
-   "autore": "John Morgan",
-   "licenza": "CC BY 2.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:White_Marshmallows.jpg"
-  },
-  "ambretta": {
-   "autore": "Francisco Manuel Blanco (O.S.A.)",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Abelmoschus_moschatus_Blanco2.245.png"
-  },
-  "legno-di-guaiaco": {
-   "autore": "Forest &amp; Kim Starr",
-   "licenza": "CC BY 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Starr_070727-7629_Guaiacum_officinale.jpg"
-  },
-  "mirra": {
-   "autore": "derivative work: Photohound (talk)\nIncenseWikiVers.jpg: Transferred from en.wikipedia to Commons by Trengarasu using Com",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Commiphora-myrrha-resin-myrrh.jpg"
-  },
-  "menta": {
-   "autore": "C T Johansson",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Mentha_spicata-IMG_6186.jpg"
-  },
-  "giacinto": {
-   "autore": "The wub",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Hyacinth_-_Anglesey_Abbey.jpg"
-  },
-  "yuzu": {
-   "autore": "Nikita from Russian Federation",
-   "licenza": "CC BY 2.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg"
-  },
-  "anice": {
-   "autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Koehler1887-PimpinellaAnisum.jpg"
-  },
-  "lilla": {
-   "autore": "Jjron",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Lilac_Flower%26Leaves,_SC,_Vic,_13.10.2007.jpg"
-  },
-  "salvia": {
-   "autore": "Didier Descouens",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:(MHNT)_Salvia_officinalis_flowers.jpg"
-  },
-  "ibisco": {
-   "autore": "Muhammad Mahdi Karim",
-   "licenza": "GFDL 1.2",
-   "licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Hibiscus_flower_TZ.jpg"
-  },
-  "te": {
-   "autore": "Alessandro Martini",
-   "licenza": "CC0",
-   "licenzaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Green_tea_3_appearances.jpg"
-  },
-  "lime": {
-   "autore": "Prosthetic Head",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Lime_Blossom.jpg"
-  },
-  "mela-cotogna": {
-   "autore": "Pancrace Bessa",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pancrace_Bessa00.jpg"
-  },
-  "tabacco": {
-   "autore": "Pollinator",
-   "licenza": "CC BY 2.5",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ripe_tobacco_leaf_3037.JPG"
-  },
-  "liquirizia": {
-   "autore": "",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Illustration_Glycyrrhiza_glabra0.jpg"
-  },
-  "calendula": {
-   "autore": "Betty Cai",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Calendula_officinalis,_pot_marigold.JPG"
-  },
-  "guava": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"
-  },
-  "bambu": {
-   "autore": "Kamakura",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg"
-  },
-  "fico": {
-   "autore": "Trew, C.J",
-   "licenza": "Public domain",
-   "licenzaUrl": "",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ficus_carica_L,_1771.jpg"
-  },
-  "nocciola": {
-   "autore": "Ivar Leidus",
-   "licenza": "CC BY-SA 4.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Hazelnuts_(Corylus_avellana)_-_whole_with_kernels_(cropped2).jpg"
-  },
-  "artemisia": {
-   "autore": "David Monniaux",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_P1210748.jpg"
-  },
-  "mela-verde": {
-   "autore": "fir0002  flagstaffotos [at] gmail.com\n\t\tCanon 20D + Sigma 150mm f/2.8",
-   "licenza": "GFDL 1.2",
-   "licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Granny_smith_and_cross_section.jpg"
-  },
-  "arancia-rossa": {
-   "autore": "Silentcynic",
-   "licenza": "CC BY 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:BloodOrange.jpg"
-  },
-  "fiori-di-ciliegio": {
-   "autore": "TANAKA Juuyoh (田中十洋)",
-   "licenza": "CC BY 2.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Sakura_and_Moss_Pink_-_%E6%A1%9C(%E3%81%95%E3%81%8F%E3%82%89)%E3%81%A8%E8%8A%9D%E6%A1%9C(%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89).jpg"
-  },
-  "pistacchio": {
-   "autore": "THOR",
-   "licenza": "CC BY 2.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg"
-  },
-  "glicine": {
-   "autore": "3268zauber",
-   "licenza": "CC BY-SA 3.0",
-   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Chinese_Wisteria_Bl%C3%BCtentrauben.JPG"
-  }
- },
- "note": {
-  "arancia": "arancia",
-  "cocco": "cocco",
-  "fava tonka": "fava-tonka",
-  "gelsomino": "gelsomino",
-  "iris": "iris",
-  "lavanda": "lavanda",
-  "legno di cedro": "legno-di-cedro",
-  "muschio": "muschio",
-  "note marine": "note-marine",
-  "patchouli": "patchouli",
-  "pesca": "pesca",
-  "rosa": "rosa",
-  "sandalo": "sandalo",
-  "vaniglia": "vaniglia",
-  "vetiver": "vetiver",
-  "zenzero": "zenzero",
-  "bergamotto": "bergamotto",
-  "mandarino": "mandarino",
-  "mughetto": "mughetto",
-  "limone": "limone",
-  "ribes nero": "ribes-nero",
-  "pera": "pera",
-  "tuberosa": "tuberosa",
-  "pepe rosa": "pepe-rosa",
-  "violetta": "violetta",
-  "peonia": "peonia",
-  "lampone": "lampone",
-  "fresia": "fresia",
-  "pompelmo": "pompelmo",
-  "gardenia": "gardenia",
-  "magnolia": "magnolia",
-  "benzoino": "benzoino",
-  "eliotropio": "eliotropio",
-  "orchidea": "orchidea",
-  "litchi": "litchi",
-  "mela": "mela",
-  "incenso": "incenso",
-  "cannella": "cannella",
-  "ananas": "ananas",
-  "caramello": "caramello",
-  "cardamomo": "cardamomo",
-  "zafferano": "zafferano",
-  "geranio": "geranio",
-  "giglio": "giglio",
-  "miele": "miele",
-  "osmanto": "osmanto",
-  "prugna": "prugna",
-  "ambra grigia": "ambra-grigia",
-  "loto": "loto",
-  "mimosa": "mimosa",
-  "fragola": "fragola",
-  "albicocca": "albicocca",
-  "caprifoglio": "caprifoglio",
-  "pepe": "pepe",
-  "oud": "oud",
-  "mandorla": "mandorla",
-  "labdano": "labdano",
-  "garofano": "garofano",
-  "caffè": "caffe",
-  "chiodi di garofano": "chiodi-di-garofano",
-  "cacao": "cacao",
-  "ciclamino": "ciclamino",
-  "noce moscata": "noce-moscata",
-  "ninfea": "ninfea",
-  "mora": "mora",
-  "frangipane": "frangipane",
-  "mango": "mango",
-  "rabarbaro": "rabarbaro",
-  "ciliegia": "ciliegia",
-  "narciso": "narciso",
-  "coriandolo": "coriandolo",
-  "frutto della passione": "frutto-della-passione",
-  "galbano": "galbano",
-  "melagrana": "melagrana",
-  "marshmallow": "marshmallow",
-  "ambretta": "ambretta",
-  "legno di guaiaco": "legno-di-guaiaco",
-  "mirra": "mirra",
-  "menta": "menta",
-  "giacinto": "giacinto",
-  "yuzu": "yuzu",
-  "anice": "anice",
-  "lillà": "lilla",
-  "salvia": "salvia",
-  "ibisco": "ibisco",
-  "tè": "te",
-  "lime": "lime",
-  "mela cotogna": "mela-cotogna",
-  "tabacco": "tabacco",
-  "liquirizia": "liquirizia",
-  "calendula": "calendula",
-  "guava": "guava",
-  "bambù": "bambu",
-  "fico": "fico",
-  "nocciola": "nocciola",
-  "artemisia": "artemisia",
-  "mela verde": "mela-verde",
-  "arancia rossa": "arancia-rossa",
-  "fiori di ciliegio": "fiori-di-ciliegio",
-  "pistacchio": "pistacchio",
-  "glicine": "glicine",
-  "rosa bulgara": "rosa",
-  "rosa turca": "rosa",
-  "rosa di maggio": "rosa",
-  "rosa damascena": "rosa",
-  "Centifolia Rose": "rosa",
-  "gelsomino sambac": "gelsomino",
-  "gelsomino notturno": "gelsomino",
-  "radice di iris": "iris",
-  "muschio bianco": "muschio",
-  "vaniglia del Madagascar": "vaniglia",
-  "Bourbon Vanilla": "vaniglia",
-  "cedro della Virginia": "legno-di-cedro",
-  "cedro dell'Atlante": "legno-di-cedro",
-  "cedro (legno)": "legno-di-cedro",
-  "neroli": "fiori-d-arancio",
-  "petitgrain": "fiori-d-arancio",
-  "African orange flower": "fiori-d-arancio",
-  "muschio di quercia": "muschio-di-quercia",
-  "muschio vegetale": "muschio-di-quercia",
-  "note agrumate": "agrumi",
-  "tangerino": "mandarino",
-  "clementina": "mandarino",
-  "Sicilian Lemon": "limone",
-  "Calabrian Bergamot": "bergamotto",
-  "accordo ambrato": "ambra",
-  "sandalo australiano": "sandalo",
-  "pepe nero": "pepe",
-  "cioccolato": "cioccolato",
-  "basilico": "erbe",
-  "rosmarino": "erbe",
-  "spezie": "spezie",
-  "mandorla amara": "mandorla",
-  "tè verde": "te",
-  "tè bianco": "te",
-  "tè nero": "te",
-  "lavandino": "lavanda",
-  "fiori d'arancio": "fiori-d-arancio",
-  "ylang-ylang": "ylang-ylang"
- }
+"foto": {
+"agrumi": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"ambra": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"arancia": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"cioccolato": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"cocco": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"erbe": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"fava-tonka": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"fiori-d-arancio": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"gelsomino": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"iris": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"lavanda": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"legno-di-cedro": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"muschio-di-quercia": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"muschio": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"note-marine": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"patchouli": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"pesca": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"rosa": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"sandalo": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"spezie": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"vaniglia": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"vetiver": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"ylang-ylang": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"zenzero": {
+"autore": "Immagine generata con AI",
+"licenza": "",
+"pagina": "",
+"ai": true
+},
+"bergamotto": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_-_whole_and_slice.jpg"
+},
+"mandarino": {
+"autore": "4028mdk09",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_April_2013_Nordbaden.JPG"
+},
+"mughetto": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg"
+},
+"limone": {
+"autore": "Elena Chochkova",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:P1030323.JPG"
+},
+"ribes-nero": {
+"autore": "Jerzy Opioła",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Ribes_nigrum_a1.JPG"
+},
+"pera": {
+"autore": "Keith Weller",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pears.jpg"
+},
+"tuberosa": {
+"autore": "SKsiddhartthan",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Tuberose_flower.jpg"
+},
+"pepe-rosa": {
+"autore": "John Phelan",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pink_Peppercorns,_Penzeys_Spices,_Arlington_Heights_MA.jpg"
+},
+"violetta": {
+"autore": "Fritz Geller-Grimm",
+"licenza": "CC BY-SA 2.5",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+"pagina": "https://commons.wikimedia.org/wiki/File:Viola_odorata_fg01.JPG"
+},
+"peonia": {
+"autore": "Taken by Fanghong",
+"licenza": "CC BY 2.5",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.5",
+"pagina": "https://commons.wikimedia.org/wiki/File:PaeoniaSuffruticosa7.jpg"
+},
+"lampone": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Raspberries_(Rubus_idaeus).jpg"
+},
+"fresia": {
+"autore": "The original uploader was Jeantosti at English Wikipedia.",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Freesia.jpg"
+},
+"pompelmo": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg"
+},
+"gardenia": {
+"autore": "Adriel anv00",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_flower_Argentina.jpg"
+},
+"magnolia": {
+"autore": "William (Ned) Friedman",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Magnolia_sieboldii_flower_1.jpg"
+},
+"benzoino": {
+"autore": "Wibowo Djatmiko (Wie146)",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Kemenyan_110112-11054_tdp.jpg"
+},
+"eliotropio": {
+"autore": "Photo (c)2006 Derek Ramsey (Ram-Man)",
+"licenza": "CC BY-SA 2.5",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+"pagina": "https://commons.wikimedia.org/wiki/File:Heliotropium_arborescens_%27Mini_Marine%27_Heliotrope_Flower_2500px.jpg"
+},
+"orchidea": {
+"autore": "Rohit Naniwadekar",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg"
+},
+"litchi": {
+"autore": "B.navez",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Litchi_chinensis_fruits.JPG"
+},
+"mela": {
+"autore": "fir0002  flagstaffotos [at] gmail.com\n\t\tCanon 20D + Sigma 150mm f/2.8",
+"licenza": "GFDL 1.2",
+"licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg"
+},
+"incenso": {
+"autore": "snotch",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Frankincense_2005-12-31.jpg"
+},
+"cannella": {
+"autore": "Simon A. Eugster",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg"
+},
+"ananas": {
+"autore": "Suniltg at Malayalam Wikipedia",
+"licenza": "CC BY 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg"
+},
+"caramello": {
+"autore": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Caramel-2.jpg"
+},
+"cardamomo": {
+"autore": "Silar",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:02017_0119_Kardamom,_Winter_in_den_Beskiden.jpg"
+},
+"zafferano": {
+"autore": "Shaharbano",
+"licenza": "CC BY 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Saffron_-_premium_spice.jpg"
+},
+"geranio": {
+"autore": "Didier Descouens",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:(MHNT)_Pelargonium_graveolens_flower_and_leaves.jpg"
+},
+"giglio": {
+"autore": "Zachi Evenor",
+"licenza": "CC BY 2.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:ShoshanTzachor-2-wiki-Zachi-Evenor.jpg"
+},
+"miele": {
+"autore": "Scott Bauer, USDA ARS",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg"
+},
+"osmanto": {
+"autore": "Laitr Keiows",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Osmanthus_fragrans_(orange_flowers).jpg"
+},
+"prugna": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole,_halved_and_slice.jpg"
+},
+"ambra-grigia": {
+"autore": "Wmpearl",
+"licenza": "CC0",
+"licenzaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"pagina": "https://commons.wikimedia.org/wiki/File:Ambergris,_Skagway_Museum.JPG"
+},
+"loto": {
+"autore": "T.Voekler",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Sacred_lotus_Nelumbo_nucifera.jpg"
+},
+"mimosa": {
+"autore": "Eugene Zelenko (talk · contribs)",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata-1.jpg"
+},
+"fragola": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
+},
+"albicocca": {
+"autore": "Fir0002",
+"licenza": "GFDL 1.2",
+"licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+"pagina": "https://commons.wikimedia.org/wiki/File:Apricot_and_cross_section.jpg"
+},
+"caprifoglio": {
+"autore": "Meneerke bloem",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Lonicera_caprifolium002.jpg"
+},
+"pepe": {
+"autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg"
+},
+"oud": {
+"autore": "Hafizmuar at English Wikipedia",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Agarwood.jpg"
+},
+"mandorla": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
+},
+"labdano": {
+"autore": "Alvesgaspar",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Cistus_April_2017-2.jpg"
+},
+"garofano": {
+"autore": "草花写真館",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg"
+},
+"caffe": {
+"autore": "MarkSweep",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"
+},
+"chiodi-di-garofano": {
+"autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg"
+},
+"cacao": {
+"autore": "Photo by Medicaster.",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG"
+},
+"ciclamino": {
+"autore": "Hanay",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Yagur_%E2%80%93_Nesher,_the_Green_Path_%E2%80%93_Mount_Carmel_016.JPG"
+},
+"noce-moscata": {
+"autore": "Herusutimbul",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Biji_Pala_Bubuk.jpg"
+},
+"ninfea": {
+"autore": "Fernando Losada Rodríguez",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Nymphaea_alba.001_-_Breendonk.jpg"
+},
+"mora": {
+"autore": "Ragesoss",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Ripe,_ripening,_and_green_blackberries.jpg"
+},
+"frangipane": {
+"autore": "Varun Pabrai",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Plumeria_rubra-4.JPG"
+},
+"mango": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+},
+"rabarbaro": {
+"autore": "Dieter Weber (User:Uellue)",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Rheum_rhabarbarum.2006-04-27.uellue.jpg"
+},
+"ciliegia": {
+"autore": "spurekar",
+"licenza": "CC BY 2.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Cherry_season_(48216568227).jpg"
+},
+"narciso": {
+"autore": "",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Narcissus_poeticus_subsp._radiiflorus.1658.jpg"
+},
+"coriandolo": {
+"autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"
+},
+"frutto-della-passione": {
+"autore": "Unknown authorUnknown author",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Passiflora_edulis_forma_flavicarpa.jpg"
+},
+"galbano": {
+"autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Ferula_gummosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-205.jpg"
+},
+"melagrana": {
+"autore": "Augustus Binu : flickr",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
+},
+"marshmallow": {
+"autore": "John Morgan",
+"licenza": "CC BY 2.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:White_Marshmallows.jpg"
+},
+"ambretta": {
+"autore": "Francisco Manuel Blanco (O.S.A.)",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Abelmoschus_moschatus_Blanco2.245.png"
+},
+"legno-di-guaiaco": {
+"autore": "Forest &amp; Kim Starr",
+"licenza": "CC BY 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Starr_070727-7629_Guaiacum_officinale.jpg"
+},
+"mirra": {
+"autore": "derivative work: Photohound (talk)\nIncenseWikiVers.jpg: Transferred from en.wikipedia to Commons by Trengarasu using Com",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Commiphora-myrrha-resin-myrrh.jpg"
+},
+"menta": {
+"autore": "C T Johansson",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Mentha_spicata-IMG_6186.jpg"
+},
+"giacinto": {
+"autore": "The wub",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Hyacinth_-_Anglesey_Abbey.jpg"
+},
+"yuzu": {
+"autore": "Nikita from Russian Federation",
+"licenza": "CC BY 2.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg"
+},
+"anice": {
+"autore": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Koehler1887-PimpinellaAnisum.jpg"
+},
+"lilla": {
+"autore": "Jjron",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Lilac_Flower%26Leaves,_SC,_Vic,_13.10.2007.jpg"
+},
+"salvia": {
+"autore": "Didier Descouens",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:(MHNT)_Salvia_officinalis_flowers.jpg"
+},
+"ibisco": {
+"autore": "Muhammad Mahdi Karim",
+"licenza": "GFDL 1.2",
+"licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+"pagina": "https://commons.wikimedia.org/wiki/File:Hibiscus_flower_TZ.jpg"
+},
+"te": {
+"autore": "Alessandro Martini",
+"licenza": "CC0",
+"licenzaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"pagina": "https://commons.wikimedia.org/wiki/File:Green_tea_3_appearances.jpg"
+},
+"lime": {
+"autore": "Prosthetic Head",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Lime_Blossom.jpg"
+},
+"mela-cotogna": {
+"autore": "Pancrace Bessa",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pancrace_Bessa00.jpg"
+},
+"tabacco": {
+"autore": "Pollinator",
+"licenza": "CC BY 2.5",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.5",
+"pagina": "https://commons.wikimedia.org/wiki/File:Ripe_tobacco_leaf_3037.JPG"
+},
+"liquirizia": {
+"autore": "",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Illustration_Glycyrrhiza_glabra0.jpg"
+},
+"calendula": {
+"autore": "Betty Cai",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Calendula_officinalis,_pot_marigold.JPG"
+},
+"guava": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"
+},
+"bambu": {
+"autore": "Kamakura",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg"
+},
+"fico": {
+"autore": "Trew, C.J",
+"licenza": "Public domain",
+"licenzaUrl": "",
+"pagina": "https://commons.wikimedia.org/wiki/File:Ficus_carica_L,_1771.jpg"
+},
+"nocciola": {
+"autore": "Ivar Leidus",
+"licenza": "CC BY-SA 4.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Hazelnuts_(Corylus_avellana)_-_whole_with_kernels_(cropped2).jpg"
+},
+"artemisia": {
+"autore": "David Monniaux",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"pagina": "https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_P1210748.jpg"
+},
+"mela-verde": {
+"autore": "fir0002  flagstaffotos [at] gmail.com\n\t\tCanon 20D + Sigma 150mm f/2.8",
+"licenza": "GFDL 1.2",
+"licenzaUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+"pagina": "https://commons.wikimedia.org/wiki/File:Granny_smith_and_cross_section.jpg"
+},
+"arancia-rossa": {
+"autore": "Silentcynic",
+"licenza": "CC BY 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:BloodOrange.jpg"
+},
+"fiori-di-ciliegio": {
+"autore": "TANAKA Juuyoh (田中十洋)",
+"licenza": "CC BY 2.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Sakura_and_Moss_Pink_-_%E6%A1%9C(%E3%81%95%E3%81%8F%E3%82%89)%E3%81%A8%E8%8A%9D%E6%A1%9C(%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89).jpg"
+},
+"pistacchio": {
+"autore": "THOR",
+"licenza": "CC BY 2.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg"
+},
+"glicine": {
+"autore": "3268zauber",
+"licenza": "CC BY-SA 3.0",
+"licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Chinese_Wisteria_Bl%C3%BCtentrauben.JPG"
+}
+},
+"note": {
+"arancia": "arancia",
+"cocco": "cocco",
+"fava tonka": "fava-tonka",
+"gelsomino": "gelsomino",
+"iris": "iris",
+"lavanda": "lavanda",
+"legno di cedro": "legno-di-cedro",
+"muschio": "muschio",
+"note marine": "note-marine",
+"patchouli": "patchouli",
+"pesca": "pesca",
+"rosa": "rosa",
+"sandalo": "sandalo",
+"vaniglia": "vaniglia",
+"vetiver": "vetiver",
+"zenzero": "zenzero",
+"bergamotto": "bergamotto",
+"mandarino": "mandarino",
+"mughetto": "mughetto",
+"limone": "limone",
+"ribes nero": "ribes-nero",
+"pera": "pera",
+"tuberosa": "tuberosa",
+"pepe rosa": "pepe-rosa",
+"violetta": "violetta",
+"peonia": "peonia",
+"lampone": "lampone",
+"fresia": "fresia",
+"pompelmo": "pompelmo",
+"gardenia": "gardenia",
+"magnolia": "magnolia",
+"benzoino": "benzoino",
+"eliotropio": "eliotropio",
+"orchidea": "orchidea",
+"litchi": "litchi",
+"mela": "mela",
+"incenso": "incenso",
+"cannella": "cannella",
+"ananas": "ananas",
+"caramello": "caramello",
+"cardamomo": "cardamomo",
+"zafferano": "zafferano",
+"geranio": "geranio",
+"giglio": "giglio",
+"miele": "miele",
+"osmanto": "osmanto",
+"prugna": "prugna",
+"ambra grigia": "ambra-grigia",
+"loto": "loto",
+"mimosa": "mimosa",
+"fragola": "fragola",
+"albicocca": "albicocca",
+"caprifoglio": "caprifoglio",
+"pepe": "pepe",
+"oud": "oud",
+"mandorla": "mandorla",
+"labdano": "labdano",
+"garofano": "garofano",
+"caffè": "caffe",
+"chiodi di garofano": "chiodi-di-garofano",
+"cacao": "cacao",
+"ciclamino": "ciclamino",
+"noce moscata": "noce-moscata",
+"ninfea": "ninfea",
+"mora": "mora",
+"frangipane": "frangipane",
+"mango": "mango",
+"rabarbaro": "rabarbaro",
+"ciliegia": "ciliegia",
+"narciso": "narciso",
+"coriandolo": "coriandolo",
+"frutto della passione": "frutto-della-passione",
+"galbano": "galbano",
+"melagrana": "melagrana",
+"marshmallow": "marshmallow",
+"ambretta": "ambretta",
+"legno di guaiaco": "legno-di-guaiaco",
+"mirra": "mirra",
+"menta": "menta",
+"giacinto": "giacinto",
+"yuzu": "yuzu",
+"anice": "anice",
+"lillà": "lilla",
+"salvia": "salvia",
+"ibisco": "ibisco",
+"tè": "te",
+"lime": "lime",
+"mela cotogna": "mela-cotogna",
+"tabacco": "tabacco",
+"liquirizia": "liquirizia",
+"calendula": "calendula",
+"guava": "guava",
+"bambù": "bambu",
+"fico": "fico",
+"nocciola": "nocciola",
+"artemisia": "artemisia",
+"mela verde": "mela-verde",
+"arancia rossa": "arancia-rossa",
+"fiori di ciliegio": "fiori-di-ciliegio",
+"pistacchio": "pistacchio",
+"glicine": "glicine",
+"rosa bulgara": "rosa",
+"rosa turca": "rosa",
+"rosa di maggio": "rosa",
+"rosa damascena": "rosa",
+"Centifolia Rose": "rosa",
+"gelsomino sambac": "gelsomino",
+"gelsomino notturno": "gelsomino",
+"radice di iris": "iris",
+"muschio bianco": "muschio",
+"vaniglia del Madagascar": "vaniglia",
+"Bourbon Vanilla": "vaniglia",
+"cedro della Virginia": "legno-di-cedro",
+"cedro dell'Atlante": "legno-di-cedro",
+"cedro (legno)": "legno-di-cedro",
+"neroli": "fiori-d-arancio",
+"petitgrain": "fiori-d-arancio",
+"African orange flower": "fiori-d-arancio",
+"muschio di quercia": "muschio-di-quercia",
+"muschio vegetale": "muschio-di-quercia",
+"note agrumate": "agrumi",
+"tangerino": "mandarino",
+"clementina": "mandarino",
+"Sicilian Lemon": "limone",
+"Calabrian Bergamot": "bergamotto",
+"accordo ambrato": "ambra",
+"sandalo australiano": "sandalo",
+"pepe nero": "pepe",
+"cioccolato": "cioccolato",
+"basilico": "erbe",
+"rosmarino": "erbe",
+"spezie": "spezie",
+"mandorla amara": "mandorla",
+"tè verde": "te",
+"tè bianco": "te",
+"tè nero": "te",
+"lavandino": "lavanda",
+"fiori d'arancio": "fiori-d-arancio",
+"ylang-ylang": "ylang-ylang"
+}
 }

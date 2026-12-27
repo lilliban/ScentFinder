@@ -71,7 +71,7 @@ def main():
     per = {}; ordine = []
     for f, base in (('novita', 100), ('profumi', 0), ('altri', -4)):
         for p in json.loads((SITO/(f+'.json')).read_text(encoding='utf8'))['profumi']:
-            if p[9] < {'novita': 0, 'profumi': 3, 'altri': 5}[f]: continue
+            if p[9] < {'novita': 0, 'profumi': 1, 'altri': 2}[f]: continue
             per[p[0]] = p[8]; ordine.append((base+p[9], p[8]))
     url = C.defaultdict(list)
     for r in csv.DictReader(gzip.open(D/'raw/perfumes.csv.gz', 'rt', encoding='utf8')):
@@ -79,7 +79,8 @@ def main():
             for u in json.loads(r['source_urls'] or '[]'):
                 if 'riechtteuer' not in u and u not in url[per[r['id']]]: url[per[r['id']]].append(u)
     for g in url: url[g].sort(key=lambda u: (bool(SCARTA.search(u)), '/products/' not in u, hashlib.md5((g+u).encode()).digest()))   # ordine sparso: il lavoro si divide tra i negozi
-    fare = [g for g in dict.fromkeys(g for _, g in sorted(ordine, key=lambda x: -x[0])) if g not in v and url[g]]
+    fare = [g for g in dict.fromkeys(g for _, g in sorted(ordine, key=lambda x: -x[0])) if not v.get(g) and url[g]]
+    fare.sort(key=lambda g: g in v)   # quelli gia' cercati senza successo si ritentano per ultimi
     print('da cercare', len(fare), '| gia\' note', len(v)); fatti = 0
     with F.ThreadPoolExecutor(32) as ex:
         for g, m in ex.map(lambda g: prova(g, url[g]) if time.time() < LIMITE else (g, 0), fare):

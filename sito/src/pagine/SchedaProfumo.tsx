@@ -4,8 +4,8 @@ import { motion } from 'motion/react'
 import { concentrazione } from '../dati'
 import { TAPPE, opposto, piuVicino, simili, type Motivo } from '../logica'
 import { cambiaProva, useStato } from '../memoria'
-import { elenco, fotoNota, maiuscola, useDati, useScoperti } from '../contesto'
-import { Bottone, DOLCE, Entra, FotoProfumo, ScattaFoto, Scheda } from '../pezzi/comuni'
+import { elenco, miniNota, maiuscola, useDati, useScoperti } from '../contesto'
+import { Bottone, DOLCE, Entra, FonteFoto, FotoProfumo, ScattaFoto, Scheda } from '../pezzi/comuni'
 import { PIACE } from '../pezzi/QuantoPiace'
 import { CosaTiPiace } from '../pezzi/NoteAmate'
 import { Piramide } from '../pezzi/Piramide'
@@ -39,7 +39,7 @@ export function SchedaProfumo() {
 
   // Piu' grandi gli ingredienti delle famiglie dominanti: le dosi vere non sono pubbliche.
   const visti = new Set<string>()
-  const ingredienti = p.tutte.map(n => ({ n, nome: c.note[n].nome, url: fotoNota(c.note[n].nome), peso: c.note[n].fam === p.fam ? 0 : c.note[n].fam === p.fam2 ? 1 : 2 })).sort((a, b) => a.peso - b.peso)
+  const ingredienti = p.tutte.map(n => ({ n, nome: c.note[n].nome, url: miniNota(c.note[n].nome), peso: c.note[n].fam === p.fam ? 0 : c.note[n].fam === p.fam2 ? 1 : 2 })).sort((a, b) => a.peso - b.peso)
   const conFoto = ingredienti.filter(x => x.url && !visti.has(x.url) && visti.add(x.url)), senza = ingredienti.filter(x => !conFoto.includes(x))
   const agg = (f: number) => c.famiglie[f]
   const voti = mia ? TAPPE.filter(t => mia.voti[t]).map(t => mia.voti[t]!.piace) : []
@@ -49,8 +49,8 @@ export function SchedaProfumo() {
     <div className="pagina larga">
       <div className="apertura">
         <motion.div className="chi" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, ease: DOLCE }}>
-          <FotoProfumo p={p} /><h1 className="t1">{p.nome}</h1><p className="tenue">{p.marca}{p.anno ? ', ' + p.anno : ', ' + concentrazione(p)}</p>
-          <p>{maiuscola(agg(p.fam))}{p.fam2 !== null && `, con una parte ${agg(p.fam2)}`}</p><ScattaFoto p={p} />
+          <FotoProfumo p={p} grande /><h1 className="t1">{p.nome}</h1><p className="tenue">{p.marca}{p.anno ? ', ' + p.anno : ', ' + concentrazione(p)}</p>
+          <p>{maiuscola(agg(p.fam))}{p.fam2 !== null && `, con una parte ${agg(p.fam2)}`}</p><FonteFoto p={p} /><ScattaFoto p={p} />
         </motion.div>
         <Piramide p={p} svela={svela} />
       </div>
