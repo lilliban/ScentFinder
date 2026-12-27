@@ -1,6 +1,6 @@
 """Scarica l'ultima versione della fonte, la controlla e rifa' catalogo, novita' e dati del sito.
 Se qualcosa non torna rimette tutto com'era. Uso: python scripts/aggiorna.py [--da CARTELLA_GIA_SCARICATA]"""
-import csv, datetime, gzip, json, shutil, subprocess, sys, tempfile, urllib.request, concurrent.futures as F
+import csv, datetime, gzip, json, os, shutil, subprocess, sys, tempfile, time, urllib.request, concurrent.futures as F
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from costruisci_catalogo import marca, norm
@@ -11,14 +11,18 @@ FILE = ['perfumes.csv.gz', 'facts.csv.gz', 'houses.csv', 'notes.csv', 'releases.
 SERVE = {'id', 'name', 'house', 'concentration', 'year', 'notes', 'note_gate', 'source_urls', 'gtins', 'line'}
 
 def prendi(url, dove=None):
+    h = {'User-Agent': 'aggiornamento-catalogo'}
+    # Il permesso va solo all'API di GitHub, non agli indirizzi dei file.
+    if url == API and os.environ.get('GITHUB_TOKEN'): h['Authorization'] = 'Bearer '+os.environ['GITHUB_TOKEN']
     for giro in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'aggiornamento-catalogo'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
                 if dove is None: return r.read()
                 with open(dove, 'wb') as f: shutil.copyfileobj(r, f)
                 return
         except OSError:
             if giro == 3: raise
+            time.sleep(5*(giro+1))
 
 def gruppi(f):
     with gzip.open(f, 'rt', encoding='utf8') as h:

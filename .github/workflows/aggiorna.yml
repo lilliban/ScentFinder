@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm, cache-dependency-path: sito/package-lock.json }
       - run: python scripts/aggiorna.py
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
       - run: npm ci && npm test && npm run build
         working-directory: sito
       - name: Autore dei commit
