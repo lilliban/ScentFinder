@@ -64,7 +64,7 @@ def uno(g, urls):
         if c and max(c)[0] >= 3.9: break
     return g, max(c) if c else None
 
-def base(casa, nome):
+def stessa(casa, nome):
     m, n = marca(casa), norm(nome); m = {'thierrymugler': 'mugler'}.get(m, m); n = n[len(m):] if n.startswith(m) and len(n) > len(m) else n
     return m+'/'+(re.sub(r'(donna|femei|damska|damski|pourfemme|femme|forwomen|women|woman|forher|ladies)$', '', n) or n)
 
@@ -81,7 +81,7 @@ def main():
             per[p[0]] = p[8]; ordine.append((base+p[9], p[8]))
     url = C.defaultdict(list); gruppi = set(per.values())
     for r in csv.DictReader(gzip.open(D/'raw/perfumes.csv.gz', 'rt', encoding='utf8')):
-        g = base(r['house'], r['name'])   # "La Belle Donna" e "La Belle" sono la stessa boccetta
+        g = stessa(r['house'], r['name'])   # "La Belle Donna" e "La Belle" sono la stessa boccetta
         for k in {per.get(r['id']), g if g in gruppi else None} - {None}:
             for u in json.loads(r['source_urls'] or '[]'):
                 if 'riechtteuer' not in u and u not in url[k]: url[k].append(u)
