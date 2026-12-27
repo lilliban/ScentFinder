@@ -1,0 +1,6 @@
+data/raw/
+data/catalogo.tmp
+__pycache__/
+# rigenerati da scripts/aggiorna.py
+data/catalogo.json
+sito/public/dati/

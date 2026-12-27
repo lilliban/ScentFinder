@@ -1,0 +1,33 @@
+# Ogni notte: scarica la fonte, controlla i dati, prova il sito e, se tutto torna, lo pubblica.
+# Il sito pubblicato sta nel ramo gh-pages, sempre con un solo commit.
+name: Aggiorna profumi
+on:
+  schedule: [{ cron: '37 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: aggiorna
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: sito/package-lock.json }
+      - run: python scripts/aggiorna.py
+      - run: npm ci && npm test && npm run build
+        working-directory: sito
+      - name: Autore dei commit
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+      - name: Ricorda quali profumi sono gia' stati visti
+        run: |
+          git add data/visti.txt data/arrivi.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna novità"
+          git push
+      - name: Pubblica
+        run: bash scripts/pubblica.sh

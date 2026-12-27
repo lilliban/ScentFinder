@@ -1,0 +1,25 @@
+{
+ "_come_si_usa": "correzioni: id del catalogo -> campi da sostituire (nome, anno, creatore, gruppo, genere, note_da = copia le note di un'altra scheda). nuovi: profumi mancanti, con note scritte in italiano come in note_it.txt. genere: id -> donna, uomo o unisex.",
+ "correzioni": {
+  "jean-paul-gaultier-scandal": {
+   "genere": "donna",
+   "note_da": "wdc-jean-paul-gaultier-scandal-w-72d97aed0ff1"
+  },
+  "jean-paul-gaultier-scandal-pour-homme": {
+   "nome": "Scandal pour Homme",
+   "gruppo": "jeanpaulgaultier/scandalpourhomme",
+   "genere": "uomo",
+   "anno": 2021
+  },
+  "mugler-alien-goddess-parfum": {
+   "note_da": "feeds-mugler-alien-goddess-donna-988308ffe660",
+   "genere": "donna"
+  }
+ },
+ "nuovi": [],
+ "genere": {
+  "jean-paul-gaultier-scandal": "donna",
+  "jean-paul-gaultier-scandal-pour-homme": "uomo",
+  "mugler-alien-goddess-parfum": "donna"
+ }
+}

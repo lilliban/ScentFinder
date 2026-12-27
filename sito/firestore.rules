@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ognuno legge e scrive solo i propri voti e le proprie foto. Tutto il resto e' chiuso.
+    match /utenti/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['stato', 'agg']) && request.resource.data.stato is string;
+      match /foto/{id} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['dati']) && request.resource.data.dati is string;
+      }
+    }
+  }
+}
