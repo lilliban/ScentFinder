@@ -3,11 +3,12 @@ import type { Catalogo, Profumo } from './dati'
 export type Tappa = 'subito' | 'due' | 'sei'
 export type Dove = 'pelle' | 'cartoncino'
 export type Sento = 'si' | 'appena' | 'no'
-export interface Voto { piace: 1 | 2 | 3 | 4 | 5; sento?: Sento; commento?: { tipo: 'bene' | 'male' | 'nessuno'; testo: string }; quando: number }
+/** da 1 a 5, anche con il mezzo punto */
+export interface Voto { piace: number; sento?: Sento; commento?: { tipo: 'bene' | 'male' | 'nessuno'; testo: string }; quando: number }
 /** mio: lo avevi gia', quindi niente prova alla cieca. scelto: preso dalle novita'.
  *  ricordo: annusato in passato, voto incerto. riascolto: la prova vera di un ricordo. */
 export type Motivo = 'scoperta' | 'riprova' | 'affine' | 'mio' | 'scelto' | 'ricordo' | 'riascolto'
-export interface Prova { id: string; profumo: string; inizio: number; dove: Dove; motivo: Motivo; voti: Partial<Record<Tappa, Voto>>; vista?: boolean; mio?: boolean; /** note che ha detto di amare in questo profumo */ amate?: string[]; /** ultima modifica */ agg?: number }
+export interface Prova { id: string; profumo: string; inizio: number; dove: Dove; motivo: Motivo; voti: Partial<Record<Tappa, Voto>>; vista?: boolean; mio?: boolean; /** note che ha detto di amare in questo profumo */ amate?: string[]; /** chiavi di IMPRESSIONI */ impressioni?: string[]; appunti?: string; /** ultima modifica */ agg?: number }
 
 const ORA = 3_600_000
 export const TAPPE: Tappa[] = ['subito', 'due', 'sei']
@@ -67,6 +68,22 @@ const gruppo = (c: Catalogo, p: Prova) => c.per.get(p.profumo)?.gruppo
 export function daRiascoltare(c: Catalogo, prove: Prova[]) {
   const veri = new Set(prove.filter(p => p.motivo !== 'ricordo' && (p.mio || votata(p))).map(p => gruppo(c, p)))
   return prove.filter(p => p.motivo === 'ricordo' && c.per.has(p.profumo) && !veri.has(gruppo(c, p)))
+}
+/** [chiave, testo, chiave che la esclude] */
+export const IMPRESSIONI: [string, string, string?][] = [['dolce', 'Troppo dolce', 'aspro'], ['aspro', 'Troppo aspro', 'dolce'], ['forte', 'Troppo forte'], ['nausea', 'Mi nausea'], ['testa', 'Mi fa venire mal di testa', 'notesta'], ['notesta', 'Niente mal di testa', 'testa'], ['dura', 'Dura tantissimo', 'presto'], ['presto', 'Sparisce presto', 'dura'], ['vestiti', 'Resta sui vestiti']]
+const DOLCE: Record<string, number> = { gourmand: 1, fruttata: .4, ambrata: .3 }
+/** Quanta parte del profumo e' dolce, da 0 a 1. Agrumi, legni, spezie e note verdi la abbassano. */
+export const dolcezza = (c: Catalogo, p: Profumo) => p.tutte.length ? p.tutte.reduce((t, n) => t + (DOLCE[c.famiglie[c.note[n].fam]] ?? 0), 0) / p.tutte.length : 0
+/** Entro quali limiti di dolcezza stare, imparati da "troppo dolce" e "troppo aspro". */
+export function limiti(c: Catalogo, prove: Prova[]) {
+  const di = (k: string) => { const x = prove.filter(p => p.impressioni?.includes(k)).flatMap(p => { const q = c.per.get(p.profumo); return q ? [dolcezza(c, q)] : [] }); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : null }
+  const max = di('dolce'), min = di('aspro'); return { max: max === null ? 1 : max * .65, min: min === null ? 0 : min * 1.35 }
+}
+/** Note che ritornano in almeno due profumi che danno mal di testa e in nessuno di quelli che non lo danno. Una coincidenza da tenere d'occhio, non una causa. */
+export function noteMalDiTesta(c: Catalogo, prove: Prova[]) {
+  const di = (k: string) => prove.filter(p => p.impressioni?.includes(k)).flatMap(p => c.per.get(p.profumo)?.tutte ?? []), k = new Map<number, number>(), ok = new Set(di('notesta'))
+  for (const n of di('testa')) k.set(n, (k.get(n) ?? 0) + 1)
+  return [...k].filter(([n, q]) => q > 1 && !ok.has(n)).sort((a, b) => b[1] - a[1]).map(([n]) => n)
 }
 const PESO_RICORDO = .35, PESO_AMATA = 1.5
 /** Ogni nota con quanto pesa: voti veri, ricordi (poco), note toccate a mano (molto). */
@@ -140,12 +157,14 @@ export function prossimo(c: Catalogo, tutte: Prova[], nonTrovati: string[], caso
     const f = pesca(presenti, k => freno(fam[k]) / (1 + fam[k].prove) ** 2, caso)
     return { profumo: pesca(base.filter(p => p.fam === f), trovabile, caso), motivo: 'scoperta' }
   }
-  const gn = gustoNote(c, tutte)
+  const gn = gustoNote(c, tutte), lim = limiti(c, prove), male = new Set(noteMalDiTesta(c, prove))
   const voto = (p: Profumo) => {
     let s = 0, w = 0
     for (const n of p.tutte) { const r = rarita(c, n); s += r * (gn.get(n) ?? 0); w += r }
     const f = fam[p.fam]
-    return (w ? s / w : 0) + .5 * f.media * f.prove / (f.prove + 2)
+    // "Troppo dolce" non boccia la vaniglia: allontana solo i profumi dove niente la bilancia.
+    const d = dolcezza(c, p), fuori = Math.max(0, d - lim.max) + Math.max(0, lim.min - d)
+    return (w ? s / w : 0) + .5 * f.media * f.prove / (f.prove + 2) - 3 * fuori - (p.tutte.some(n => male.has(n)) ? .3 : 0)
   }
   const migliori = base.map(p => ({ p, v: voto(p) })).sort((a, b) => b.v - a.v).slice(0, 15)
   return { profumo: pesca(migliori, ({ p }) => trovabile(p) * freno(fam[p.fam]), caso).p, motivo: 'affine' }

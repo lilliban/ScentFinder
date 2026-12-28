@@ -26,6 +26,7 @@ export function Oggi() {
           {daVotare && <Bottone onClick={() => vai('/vota/' + daVotare.id)}>Risenti e vota {nome(daVotare.profumo)}</Bottone>}
           <p className="piccolo-testo tenue centro">{resta > 0 ? `Oggi puoi ancora provarne ${resta}` : 'Per oggi basta così: dopo tre profumi il naso si stanca.'}</p>
           <Bottone pieno disabled={resta <= 0} onClick={() => vai('/test')}>Trova il profumo da provare</Bottone>
+          <button className="link" onClick={() => vai('/miei')}>Ne ho annusato un altro</button>
         </div>
         <p className="piccolo-testo tenue nota-foto"><span className="medio">{f.nome}.</span> {f.testo}</p>
       </div>

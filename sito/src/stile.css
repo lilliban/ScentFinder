@@ -166,3 +166,8 @@ main.solo { padding-bottom: 0; }
 .nota-foto { margin-top: 14px; }
 .velo-promemoria { position: fixed; z-index: 30; inset: 0; background: rgb(15 15 15 / .38); display: flex; align-items: flex-end; justify-content: center; } .promemoria { background: #fff; width: 100%; max-width: 480px; padding: 26px 24px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; outline: none; } .promemoria .boccia { width: auto; height: 170px; } .promemoria .bottone { margin-top: 8px; }
 @media (min-width: 900px) { .filtri { grid-template-columns: repeat(5, 1fr); } .velo-promemoria { align-items: center; } .indietro { margin-bottom: -40px; } }
+
+.come { display: flex; flex-direction: column; gap: 10px; }
+
+.mezzo { margin-top: 16px; display: flex; justify-content: center; } .mezzo .bottone { width: auto; padding-inline: 22px; }
+.chip { display: flex; flex-wrap: wrap; gap: 8px; } .chip .bottone { width: auto; } .impressioni { display: flex; flex-direction: column; gap: 12px; width: 100%; } .fatto .impressioni { text-align: left; margin: 10px 0; } textarea.campo { resize: vertical; font: 17px/1.45 'Jost Variable'; }

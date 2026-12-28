@@ -21,7 +21,7 @@ const recente = <T,>(a: T, b: T, ta: number, tb: number): T => ta !== tb ? (ta >
 function fondiProva(a: Prova, b: Prova): Prova {
   const ta = a.agg ?? 0, tb = b.agg ?? 0, r = recente(a, b, ta, tb), voti: Prova['voti'] = {}
   for (const t of TAPPE) { const x = a.voti[t], y = b.voti[t]; const v = x && y ? recente(x, y, x.quando, y.quando) : x ?? y; if (v) voti[t] = v }
-  return { id: r.id, profumo: r.profumo, inizio: Math.min(a.inizio, b.inizio), dove: r.dove, motivo: r.motivo, voti, ...((a.vista || b.vista) && { vista: true }), ...(r.mio && { mio: true }), ...(r.amate?.length && { amate: r.amate }), agg: Math.max(ta, tb) }
+  return { id: r.id, profumo: r.profumo, inizio: Math.min(a.inizio, b.inizio), dove: r.dove, motivo: r.motivo, voti, ...((a.vista || b.vista) && { vista: true }), ...(r.mio && { mio: true }), ...(r.amate?.length && { amate: r.amate }), ...(r.impressioni?.length && { impressioni: r.impressioni }), ...(r.appunti && { appunti: r.appunti }), agg: Math.max(ta, tb) }
 }
 /** Un profumo "gia' tuo" ha sempre lo stesso id: aggiunto da due dispositivi resta uno solo. */
 export const idMio = (profumo: string) => 'mio:' + profumo

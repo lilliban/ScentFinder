@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import type { Profumo } from '../dati'
-import { noteAmate, rivelata, type Prova } from '../logica'
+import { noteAmate, noteMalDiTesta, rivelata, type Prova } from '../logica'
 import { adesso, cambiaProva, useStato } from '../memoria'
 import { chiaveNota, elenco, miniNota, useDati } from '../contesto'
 import { DOLCE } from './comuni'
@@ -14,6 +14,18 @@ export function useNoteAmate() {
     const x = noteAmate(c, prove.filter(p => p.motivo === 'ricordo' || rivelata(p, adesso())), n => chiaveNota(n) ?? n)
     return { si: x.filter(n => n.v > .12 && (n.piace > 0 || n.amata)).slice(0, 8), no: x.filter(n => n.v < -.12 && !n.amata).reverse().slice(0, 5) }
   }, [c, prove])
+}
+/** Le conclusioni in parole semplici. */
+export function CosaHoCapito() {
+  const c = useDati(), { prove } = useStato(), { si } = useNoteAmate(), n = (k: string) => prove.filter(p => p.impressioni?.includes(k)).length
+  const male = noteMalDiTesta(c, prove), dolci = si.filter(x => c.famiglie[c.note.find(y => y.nome === x.nome)?.fam ?? -1] === 'gourmand').slice(0, 2).map(x => x.nome)
+  const righe = [
+    n('dolce') > 0 && (dolci.length ? `Ti piace la ${dolci[0]}, ma non quando il profumo è tutto dolce. Cerco profumi dove agrumi, legni o spezie la bilanciano.`.replace('la cocco', 'il cocco').replace('la caramello', 'il caramello') : 'I profumi troppo dolci ti stancano: te ne propongo di più bilanciati.'),
+    n('aspro') > 0 && 'I profumi troppo aspri non fanno per te: ne cerco di più morbidi.',
+    male.length > 0 && `Nei profumi che ti danno mal di testa ritornano: ${elenco(male.slice(0, 4).map(i => c.note[i].nome))}. Può essere un caso, ma te ne propongo meno.`,
+    n('testa') === 1 && !male.length && 'Un profumo ti ha dato mal di testa. Con un secondo provo a capire quale nota hanno in comune.',
+  ].filter(Boolean)
+  return righe.length ? <section><h2 className="t3">Cosa ho capito di te</h2>{righe.map(r => <p key={r as string}>{r}</p>)}</section> : null
 }
 export function NoteAmate() {
   const { si, no } = useNoteAmate()

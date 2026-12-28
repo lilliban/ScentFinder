@@ -28,4 +28,4 @@ African orange flower=fiori d'arancio;Datura flower=datura;Rose Water=acqua di r
 [agrumata]
 Calabrian Bergamot=bergamotto;Sicilian Lemon=limone
 [gourmand]
-Bourbon Vanilla=vaniglia;Sugar Cane=canna da zucchero
+Bourbon Vanilla=vaniglia;Sugar Cane=canna da zucchero;Ahornsirup=sciroppo d'acero;Maple Syrup=sciroppo d'acero

@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { cerca, costruisci, estrai, incorpora, type Altri } from './dati'
 import { inNegozio, siTrova } from './negozi'
 import { calendario } from './pezzi/Promemoria'
-import { daRiascoltare, noteAmate, esito, famiglie, freno, giudizio, insieme, opposto, prossimo, rivelata, rivelazione, piuVicino, simili, tappaAperta, type Prova } from './logica'
+import { dolcezza, limiti, noteMalDiTesta, daRiascoltare, noteAmate, esito, famiglie, freno, giudizio, insieme, opposto, prossimo, rivelata, rivelazione, piuVicino, simili, tappaAperta, type Prova } from './logica'
 
 const c = costruisci(JSON.parse(readFileSync(new URL('../public/dati/profumi.json', import.meta.url), 'utf8')))
 const ORA = 3_600_000, T0 = new Date(2026, 11, 24, 16, 0).getTime()
 const seme = (s: number) => () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296 }
 const agr = c.famiglie.indexOf('agrumata')
-const prova = (id: string, piace: 1 | 2 | 3 | 4 | 5, i = 0): Prova => ({ id: 'x' + i, profumo: id, inizio: T0 + i * 24 * ORA, dove: 'pelle', motivo: 'scoperta', voti: { subito: { piace, quando: T0 } } })
+const prova = (id: string, piace: number, i = 0): Prova => ({ id: 'x' + i, profumo: id, inizio: T0 + i * 24 * ORA, dove: 'pelle', motivo: 'scoperta', voti: { subito: { piace, quando: T0 } } })
 const diFam = (f: number, si = true) => c.profumi.filter(p => p.negozi >= 3 && (p.fam === f) === si)
 
 describe('voti nel tempo', () => {
@@ -138,5 +138,20 @@ describe('negozi e promemoria', () => {
     const p = prova(c.profumi[0].id, 4), x = calendario(p, { nome: 'Sì, Passione', marca: 'Armani' }, T0 + ORA, 'https://x')!
     expect(x.match(/BEGIN:VEVENT/g)).toHaveLength(2); expect(x).toContain('SUMMARY:Risenti Sì\\, Passione e votalo'); expect(x).toContain('DTSTART:' + new Date(T0 + 2 * ORA).toISOString().slice(0, 19).replace(/[-:]/g, '') + 'Z')
     expect(calendario(p, { nome: 'a', marca: 'b' }, T0 + 3 * ORA, '')!.match(/BEGIN:VEVENT/g)).toHaveLength(1); expect(calendario(p, { nome: 'a', marca: 'b' }, T0 + 7 * ORA, '')).toBeNull()
+  })
+})
+
+describe('sensazioni', () => {
+  const dolce = c.profumi.find(p => p.nome === 'Goddess Amber Vanilla')!
+  const gradite = c.profumi.filter(p => p.negozi >= 5 && p.id !== dolce.id && p.tutte.some(n => c.note[n].nome === 'vaniglia')).sort((a, b) => dolcezza(c, b) - dolcezza(c, a)).slice(0, 12).map((p, i) => prova(p.id, 5, i))
+  const media = (tag: string[]) => { const r = seme(8), x: number[] = []; for (let i = 0; i < 80; i++) { const y = prossimo(c, [...gradite, { ...prova(dolce.id, 3.5, 20), impressioni: tag }], [], r)!; if (y.motivo === 'affine') x.push(dolcezza(c, y.profumo)) } return x.reduce((a, b) => a + b, 0) / x.length }
+  it('dopo "troppo dolce" i consigli sono piu\' bilanciati, ma la vaniglia resta', () => {
+    expect(dolcezza(c, dolce)).toBeGreaterThan(.5); expect(limiti(c, []).max).toBe(1); expect(media(['dolce'])).toBeLessThan(media([]) - .03)
+    expect(noteAmate(c, [...gradite, { ...prova(dolce.id, 3.5, 20), impressioni: ['dolce'] }], n => n).find(n => n.nome === 'vaniglia')!.v).toBeGreaterThan(.12)
+  })
+  it('per il mal di testa servono due profumi, e chi non lo da\' scagiona le sue note', () => {
+    const [a, b] = c.profumi.filter(p => p.tutte.some(n => c.note[n].nome === 'tuberosa')), m = (id: string, k: string, i: number) => ({ ...prova(id, 2, i), impressioni: [k] }), t = c.note.findIndex(n => n.nome === 'tuberosa')
+    expect(noteMalDiTesta(c, [m(a.id, 'testa', 0)])).toEqual([]); expect(noteMalDiTesta(c, [m(a.id, 'testa', 0), m(b.id, 'testa', 1)])).toContain(t)
+    expect(noteMalDiTesta(c, [m(a.id, 'testa', 0), m(b.id, 'testa', 1), m(a.id, 'notesta', 2)])).not.toContain(t)
   })
 })

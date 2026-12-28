@@ -100,9 +100,10 @@ def main():
             alias[b['id']] = a['id']; scelti[kk] = a
         else: scelti[kk] = p
     prof = list(scelti.values()); ids = {p['id']: p for p in prof}
+    fam_it = {v: f for v, f in trad.values()}
     for x in man['nuovi']:
-        assert x['id'] not in ids, 'id gia\' presente: '+x['id']
-        q = dict(x); q['note'] = [[note_i[n] for n in s] for s in x['note']] + [[]]*(4-len(x['note']))
+        if x['id'] in ids: st['aggiunte a mano ora presenti nella fonte'] += 1; continue   # la fonte si e' completata: vale lei
+        q = dict(x); q['note'] = [[nota(n, fam_it.get(n)) for n in s] for s in x['note']] + [[]]*(4-len(x['note']))
         q.setdefault('gruppo', marca(x['marca'])+'/'+norm(x['nome'])); q.setdefault('negozi', 1); q['verifica'] = 'manuale'
         prof.append(q); ids[q['id']] = q
     # Lo stesso profumo ha piu' schede (concentrazioni, negozi): la storia e' una, e l'anno e' quello del primo lancio.

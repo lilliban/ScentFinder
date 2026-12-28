@@ -6,7 +6,8 @@ import { adesso, cambiaProva, useStato } from '../memoria'
 import { orario, urlFoto, useDati, useOra } from '../contesto'
 import { Boccetta } from '../pezzi/Boccetta'
 import { Ricordamelo } from '../pezzi/Promemoria'
-import { LIVELLI, QuantoPiace } from '../pezzi/QuantoPiace'
+import { Impressioni } from '../pezzi/Impressioni'
+import { QuantoPiace, livello } from '../pezzi/QuantoPiace'
 import { Bottone, DOLCE, FotoProfumo } from '../pezzi/comuni'
 
 const SENTO: [Sento, string, number][] = [['si', 'Sì, bene', .95], ['appena', 'Appena', .28], ['no', 'Per niente', 0]]
@@ -16,7 +17,7 @@ export function Vota() {
   const { id } = useParams(), vai = useNavigate(), c = useDati(), ora = useOra()
   const pr = useStato().prove.find(x => x.id === id), p = pr && c.per.get(pr.profumo)
   const [aperta] = useState(() => pr ? tappaAperta(pr, adesso()) : null)
-  const [piace, setPiace] = useState<Voto['piace'] | null>(null), [sento, setSento] = useState<Sento | null>(null)
+  const [piace, setPiace] = useState<number | null>(null), [sento, setSento] = useState<Sento | null>(null)
   const [detto, setDetto] = useState<'bene' | 'male' | 'nessuno' | null>(null), [testo, setTesto] = useState(''), [passo, setPasso] = useState(0), [fine, setFine] = useState(false)
   if (!pr || !p) return <div className="pagina"><p>Questa prova non c'è più.</p><Link className="link" to="/voti">Torna ai voti</Link></div>
   if (!aperta && !fine) return (
@@ -36,9 +37,10 @@ export function Vota() {
       <AnimatePresence mode="wait">
         {fine ? (
           <motion.div key="fine" className="fatto" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <Boccetta livello={LIVELLI[piace! - 1]} larga={104} onda durata={1.3} />
+            <Boccetta livello={livello(piace!)} larga={104} onda durata={1.3} />
             <p className="t3">Voto salvato</p>
             <p className="tenue">{dopo ? `Riprova a sentirlo alle ${orario(dopo)}.` : 'Domani alle 9:00 scopri i suoi ingredienti.'}</p>
+            <Impressioni prova={pr} />
             {dopo && <Ricordamelo prova={pr} p={p} />}
             <Bottone pieno onClick={() => vai('/voti')}>Vai ai voti</Bottone>
           </motion.div>

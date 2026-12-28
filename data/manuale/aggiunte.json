@@ -16,10 +16,37 @@
    "genere": "donna"
   }
  },
- "nuovi": [],
+ "nuovi": [
+  {
+   "id": "feeds-burberry-goddess-amber-vanilla-intense-cf3fd74b3625",
+   "nome": "Goddess Amber Vanilla",
+   "marca": "Burberry",
+   "conc": "eau-de-parfum",
+   "anno": 2026,
+   "creatore": "Amandine Clerc-Marie",
+   "genere": "donna",
+   "gruppo": "burberry/goddessambervanillaintense",
+   "negozi": 4,
+   "note": [
+    [
+     "lavanda",
+     "sciroppo d'acero"
+    ],
+    [
+     "vaniglia"
+    ],
+    [
+     "accordo ambrato",
+     "vaniglia"
+    ]
+   ],
+   "fonte": "sephora.com, macys.com, newbeauty.com"
+  }
+ ],
  "genere": {
   "jean-paul-gaultier-scandal": "donna",
   "jean-paul-gaultier-scandal-pour-homme": "uomo",
-  "mugler-alien-goddess-parfum": "donna"
+  "mugler-alien-goddess-parfum": "donna",
+  "feeds-burberry-goddess-amber-vanilla-intense-cf3fd74b3625": "donna"
  }
 }

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { createStore, del, entries, get, set } from 'idb-keyval'
-import type { Prova } from './logica'
+import type { Prova, Sento } from './logica'
 import type { Extra } from './dati'
 import { VUOTO, fondi, idMio, idRicordo, type Stato } from './fondi'
 
@@ -57,7 +57,7 @@ export async function importa(file: Blob) {
   await cambia(s => ({ ...fondi(s, { ...VUOTO, ...resto }), benvenuto: true }))
 }
 
-type Piace = 1 | 2 | 3 | 4 | 5
+type Piace = number
 const conExtra = (s: Stato, id: string, e?: Extra) => e && !s.aggiunti.some(x => x.riga[0] === id) ? [...s.aggiunti, e] : s.aggiunti
 /** Mette un profumo tra i tuoi, o ne cambia il voto. Il voto puo' arrivare dopo. Un vecchio ricordo dello stesso profumo non serve piu'. */
 export const mettiMio = (profumo: string, gruppi: Set<string>, piace: Piace | null, extra?: Extra) => cambia(s => {
@@ -71,6 +71,18 @@ export const mettiRicordo = (profumo: string, piace: Piace, extra?: Extra) => ca
   const t = adesso(), id = idRicordo(profumo), voti = { sei: { piace, quando: t } }
   return { ...s, aggiunti: conExtra(s, profumo, extra), prove: s.prove.some(p => p.id === id) ? s.prove.map(p => p.id === id ? { ...p, voti, agg: t } : p) : [...s.prove, { id, agg: t, profumo, motivo: 'ricordo', inizio: t, dove: 'cartoncino', voti, vista: true }] }
 })
+/** Annusato di recente, col ricordo fresco: vale come una prova vera, gia' svelata. */
+export interface Dettagli { dove?: Prova['dove']; sento?: Sento; impressioni?: string[]; appunti?: string }
+export const mettiProvato = (profumo: string, piace: Piace, extra?: Extra, d: Dettagli = {}) => cambia(s => {
+  const t = adesso(), p: Prova = { id: 'p' + t.toString(36), agg: t, profumo, motivo: 'scelto', inizio: t - 2 * 86_400_000, dove: d.dove ?? 'cartoncino', voti: { sei: { piace, quando: t, ...(d.sento && { sento: d.sento }) } }, vista: true, ...(d.impressioni && { impressioni: d.impressioni }), ...(d.appunti && { appunti: d.appunti }) }
+  return { ...s, aggiunti: conExtra(s, profumo, extra), prove: [...s.prove, p].sort((a, b) => a.inizio - b.inizio) }
+})
+/** Ce l'hai sotto il naso adesso, ma non te l'ha proposto il sito: parte una prova normale. */
+export async function iniziaProva(profumo: string, dove: Prova['dove'], extra?: Extra) {
+  const t = adesso(), id = t.toString(36)
+  await cambia(s => ({ ...s, proposta: s.proposta?.id === profumo ? null : s.proposta, aggiunti: conExtra(s, profumo, extra), prove: [...s.prove, { id, agg: t, profumo, motivo: 'scelto', inizio: t, dove, voti: {} }] }))
+  return id
+}
 /** Il prossimo profumo lo scegli tu, dalle novita'. */
 export const scegli = (profumo: string, extra?: Extra) => cambia(s => ({ ...s, proposta: { id: profumo, motivo: 'scelto' }, aggiunti: conExtra(s, profumo, extra), nonTrovati: s.nonTrovati.filter(x => x !== profumo) }))
 export const togliMio = (id: string) => cambia(s => {
