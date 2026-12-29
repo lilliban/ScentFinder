@@ -43,7 +43,7 @@ npm run build    # versione da pubblicare, in sito/dist
 
 ## Foto delle boccette
 
-`scripts/foto_profumi.py` prende la foto dalla pagina prodotto che la fonte collega a ogni profumo e salva in `data/boccette.json` solo gli indirizzi (immagine e pagina). Preferisce sfondo bianco e boccetta senza scatola. Se la foto manca, il sito mostra una sagoma vuota. Le marche per tipo di profumeria sono in `sito/src/negozi.ts`.
+`scripts/foto_profumi.py` prende la foto dalla pagina prodotto che la fonte collega a ogni profumo e salva in `data/boccette.json` solo gli indirizzi (immagine e pagina). Tra le foto di piu' negozi sceglie la boccetta da sola, di fronte e su sfondo chiaro (`scripts/occhio.py`, con il modello CLIP); la scatola resta solo se non c'e' altro. Le foto scelte a mano stanno in `data/manuale/foto.json`. Se la foto manca, il sito mostra una sagoma vuota. Le marche per tipo di profumeria sono in `sito/src/negozi.ts`.
 
 ## Aggiornamento e novita'
 

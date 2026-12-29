@@ -44,6 +44,7 @@ def main():
             if vers == prima and all((RAW/f).exists() for f in FILE): print('gia\' aggiornato', vers); return
             url = {a['name']: a['browser_download_url'] for a in rel['assets']}
             with F.ThreadPoolExecutor(3) as ex: list(ex.map(lambda f: prendi(url[f], t/f), FILE))
+            if 'offers_latest.csv.gz' in url and '--offerte' in sys.argv: prendi(url['offers_latest.csv.gz'], RAW/'offers_latest.csv.gz')   # serve solo a trovare le foto
         n, ora = gruppi(t/'perfumes.csv.gz')
         visti = D/'visti.txt'; noti = set(visti.read_text(encoding='utf8').splitlines()) if visti.exists() else gruppi(RAW/'perfumes.csv.gz')[1] if (RAW/'perfumes.csv.gz').exists() else ora
         if len(ora) < len(noti)*.9: raise SystemExit(f'La nuova versione ha molti meno profumi ({len(ora)} contro {len(noti)}): non la uso')

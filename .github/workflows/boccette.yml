@@ -1,0 +1,33 @@
+# Riguarda in una volta le foto di migliaia di profumi. Si lancia a mano: il risultato e' nel file 'prova', da controllare a occhio.
+name: Tutte le boccette
+on: { workflow_dispatch: }
+jobs:
+  parte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python scripts/aggiorna.py --offerte
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - run: pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install --quiet open_clip_torch pillow
+      - run: python scripts/foto_profumi.py 2100 ${{ matrix.n }}/8
+        env: { MIN_DONNA: 2, MIN_ALTRI: 3 }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'parte-${{ matrix.n }}', path: data/boccette.json }
+  unisci:
+    needs: parte
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { path: parti }
+      - run: python scripts/unisci_foto.py parti && python scripts/aggiorna.py && pip install --quiet pillow && python scripts/foto_profumi.py 0 && python scripts/foglio_prova.py && cp data/boccette.json prova/
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - uses: actions/upload-artifact@v4
+        with: { name: prova, path: prova }
