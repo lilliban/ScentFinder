@@ -180,3 +180,5 @@ main.solo { padding-bottom: 0; }
 .scheda:hover .boccia { transform: none; } @media (hover: hover) { .scheda .vetrina img { transition: opacity .25s, transform .6s var(--molla); transform-origin: 50% 90%; } .scheda:hover .vetrina img { transform: scale(1.04); } }
 .ripiano { gap: 10px; padding-top: 4px; } .ripiano li { flex-basis: 96px; } .ripiano .boccia { width: 96px; height: 120px; } .ripiano:not(.vuoto) .boccia { margin-bottom: -4px; }
 @media (min-width: 900px) { .ripiano li { flex-basis: 128px; } .ripiano .boccia { width: 128px; height: 160px; } }
+/* Sulla mensola lo sfondo della foto non deve coprire la linea */
+.ripiano .boccia.vetrina { background: none; mix-blend-mode: multiply; }
