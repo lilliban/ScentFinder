@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { concentrazione } from '../dati'
+import { concentrazione, type Profumo } from '../dati'
 import { MAX_AL_GIORNO, prossimo, type Dove } from '../logica'
 import { adesso, cambia, useStato } from '../memoria'
-import { useDati } from '../contesto'
+import { FotoNegozi, useDati } from '../contesto'
 import { Boccetta } from '../pezzi/Boccetta'
 import { Bottone, DOLCE, FotoProfumo } from '../pezzi/comuni'
 import { NEGOZI, inNegozio, siTrova, type Negozio } from '../negozi'
@@ -16,10 +16,13 @@ export function Test() {
   const [giro, setGiro] = useState(0), [pronto, setPronto] = useState(false), [dove, setDove] = useState<Dove | null>(null)
   const fatto = useRef(false), [dove1, setDove1] = useState(false)   // dove1: negozio scelto in questa visita
   const p = s.proposta && c.per.get(s.proposta.id)
+  const foto = useContext(FotoNegozi), pronte = Object.keys(foto).length > 500
+  /** Del negozio giusto e, appena le foto ci sono, solo con una boccetta che si riconosce. */
+  const scelto = (n: Negozio | null) => { const q = inNegozio(n); return (p: Profumo) => q(p) && (!pronte || !!foto[p.gruppo] && foto[p.gruppo][2]?.[6] !== 2) }
   const troppi = s.prove.filter(x => x.motivo !== 'mio' && x.motivo !== 'ricordo' && stessoGiorno(x.inizio, adesso())).length >= MAX_AL_GIORNO && !dove
 
   // La proposta resta la stessa anche se chiudi l'app: niente pesca finche' non esce quello che vuoi.
-  useEffect(() => { if (dove1 && (!s.proposta || !c.per.has(s.proposta.id))) { const x = prossimo(c, s.prove, s.nonTrovati, Math.random, inNegozio(s.negozio)); cambia(o => ({ ...o, proposta: x && { id: x.profumo.id, motivo: x.motivo } })) } }, [c, dove1, s.negozio, s.proposta, s.prove, s.nonTrovati])
+  useEffect(() => { if (dove1 && (!s.proposta || !c.per.has(s.proposta.id))) { const x = prossimo(c, s.prove, s.nonTrovati, Math.random, scelto(s.negozio)); cambia(o => ({ ...o, proposta: x && { id: x.profumo.id, motivo: x.motivo } })) } }, [c, dove1, s.negozio, s.proposta, s.prove, s.nonTrovati])
   useEffect(() => { if (!dove1) return; setPronto(false); const t = setTimeout(() => setPronto(true), ATTESA); return () => clearTimeout(t) }, [giro, dove1])
 
   const altro = () => { if (fatto.current) return; cambia(o => o.proposta ? { ...o, nonTrovati: [...o.nonTrovati, o.proposta.id], proposta: null } : o); setGiro(giro + 1) }

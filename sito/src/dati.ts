@@ -48,9 +48,15 @@ export type Genere = 'donna' | 'uomo' | 'unisex' | '?'
 export interface Novita extends Altri { aggiornato: string; info: ['uscita' | 'arrivo' | 'forse', number | null, Genere, string | null][] }
 let novita: Promise<Novita> | null = null
 export const caricaNovita = () => novita ??= fetch(import.meta.env.BASE_URL + 'dati/novita.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Novita> }).catch(e => { novita = null; throw e })
-/** gruppo -> [immagine, pagina del negozio da cui viene] */
-export type Boccette = Record<string, [string, string]>
+/** [x0, y0, x1, y1, larghezza/altezza] in millesimi, chiarezza dello sfondo, 1 se va tagliata via la scatola */
+export type Misura = [number, number, number, number, number, number, number]
+/** gruppo -> [immagine, pagina del negozio da cui viene, dove sta la boccetta nella foto] */
+export type Boccette = Record<string, [string, string, (Misura | null)?]>
 export const caricaBoccette = (file: 'boccette' | 'boccette-altre') => fetch(`${import.meta.env.BASE_URL}dati/${file}.json`).then(r => r.ok ? r.json() as Promise<Boccette> : {}).catch(() => ({} as Boccette))
+/** Le foto dei tuoi profumi restano sul telefono: la mensola compare subito. */
+const MIE = 'boccette-mie'
+export const fotoMie = (): Boccette => { try { return JSON.parse(localStorage.getItem(MIE) ?? '{}') } catch { return {} } }
+export const ricordaMie = (b: Boccette, gruppi: string[]) => { const x = Object.fromEntries(gruppi.flatMap(g => b[g] ? [[g, b[g]]] : [])); if (Object.keys(x).length) try { localStorage.setItem(MIE, JSON.stringify(x)) } catch { /* senza spazio si ricaricano */ } }
 let altri: Promise<Altri> | null = null
 /** Tutti gli altri profumi: file grande, si scarica solo quando cerchi quelli che hai gia'. */
 export const caricaAltri = () => altri ??= fetch(import.meta.env.BASE_URL + 'dati/altri.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Altri> }).catch(e => { altri = null; throw e })

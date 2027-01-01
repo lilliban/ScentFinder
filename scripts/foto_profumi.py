@@ -61,22 +61,36 @@ def uno(g, urls):
         foto = [(s, im) for s in x[1] if not MAI.search(s) and (im := apri(s))]
         for (s, im), o in zip(foto, occhio.guarda([im for _, im in foto]) if foto else []):
             if o is None: continue
-            v, bella, segno = o; c.append(dict(im=im, v=v - (.6 if SCARTA.search(x[0]) else 0), bella=bella, segno=segno, s=ridotta(s, 500), u=u, n=n))
+            v, bella, segno, motivo = o; c.append(dict(im=im, motivo=motivo, v=v - (.6 if SCARTA.search(x[0]) else 0), bella=bella, segno=segno, s=ridotta(s, 500), u=u, n=n))
         if len({y['n'] for y in c if y['bella'] == 2}) >= BASTA: break
     if not c: return g, None
     # Contro le foto del profumo sbagliato: quella giusta somiglia a quelle degli altri negozi.
     for y in c:
         altri = [occhio.somiglia(y['segno'], z['segno']) for z in c if z['n'] != y['n'] and z['bella']]
         if altri: y['v'] += 1.5*max(altri) + 1.5*sum(altri)/len(altri)
-    m = max(c, key=lambda y: (y['bella'], y['v']))
-    return g, [m['s'], m['u'], round(float(m['v']), 2), m['bella'], hashlib.md5(bytes(p//24 for p in m['im'].convert('L').resize((16, 16)).getdata())).hexdigest()[:8]]
+    c.sort(key=lambda y: (y['bella'], y['v']), reverse=True); m = c[0]; q = None
+    if m['bella'] == 0:   # solo foto con la scatola: provo a tenere la parte con la boccetta
+        for y in [y for y in c if y['motivo'] == 'insieme'][:4]:
+            if (q := occhio.separa(y['im'])): m = dict(y, bella=1); break
+    else:
+        # A parita' di giudizio, quella dove la boccetta e' piu' grande: si vede piu' nitida.
+        pari = [y for y in c if y['bella'] == m['bella'] and y['v'] > m['v']-.8][:4]; mis = [(y, occhio.misura(y['im'])) for y in pari]; mis = [(y, k) for y, k in mis if k]
+        if mis: m, q = max(mis, key=lambda x: x[0]['v'] + 1.2*min(.8, (x[1][3]-x[1][1])/1000))
+    if not q:
+        q = occhio.misura(m['im'])
+        if q and m['motivo']: q[6] = 2   # c'e' ancora la scatola: il sito la mette in fondo
+    return g, [m['s'], m['u'], round(float(m['v']), 2), m['bella'], impronta(m['im']), q]
+
+def impronta(im): return hashlib.md5(bytes(p//24 for p in im.convert('L').resize((16, 16)).getdata())).hexdigest()[:8]
+def solo_misura(x):
+    im = apri(x[0]); return x[:5]+[occhio.misura(im)] if im else None
 
 def stessa(casa, nome):
     m, n = marca(casa), norm(nome); m = {'thierrymugler': 'mugler'}.get(m, m); n = n[len(m):] if n.startswith(m) and len(n) > len(m) else n
     return m+'/'+(re.sub(r'(donna|femei|damska|damski|pourfemme|femme|forwomen|women|woman|forher|ladies)$', '', n) or n)
 
-def prova(g, urls):
-    try: return uno(g, urls)
+def prova(g, urls, x=None):
+    try: return (g, solo_misura(x) or 0) if x else uno(g, urls)
     except Exception as e: print('salto', g, repr(e)[:80]); return g, 0
 
 def main():
@@ -100,25 +114,26 @@ def main():
             if k and x['url'] and x['url'] not in url[k]: url[k].append(x['url'])
     for g in url: url[g].sort(key=lambda u: (bool(SCARTA.search(u)), '/products/' not in u, hashlib.md5((g+u).encode()).digest()))   # ordine sparso: il lavoro si divide tra i negozi
     # Prima chi non e' mai stato guardato con l'occhio, poi chi ha solo una foto cosi' cosi', per ultimo chi non ne ha.
-    def turno(g): x = v.get(g); return (0 if len(x) < 5 else 2 if x[3] == 0 else 3) if x else 1 if g in v else 0
-    fare = [g for g in dict.fromkeys(g for _, g in sorted(ordine, key=lambda x: -x[0])) if url[g] and not (v.get(g) and len(v[g]) == 5 and v[g][3] > 0)]   # quelle gia' senza scatola restano
+    vetrina = {g for o, g in ordine if o >= 5}   # si vedono di piu': qui si sceglie di nuovo la foto, per le altre belle basta misurarle
+    def turno(g): x = v.get(g); return (0 if len(x) < 6 else 3 if x[3] == 0 else 4) if x else 2 if g in v else 1
+    fare = [g for g in dict.fromkeys(g for _, g in sorted(ordine, key=lambda x: -x[0])) if url[g] and not (v.get(g) and len(v[g]) == 6 and v[g][3] > 0)]   # quelle gia' senza scatola restano
     fare = [g for g in fare if int(hashlib.md5(g.encode()).hexdigest(), 16) % PARTI == PARTE]; fare.sort(key=turno)
     print('da guardare', len(fare), flush=True); fatti = 0
     with F.ThreadPoolExecutor(32) as ex:
-        for g, m in ex.map(lambda g: prova(g, url[g]) if time.time() < LIMITE else (g, 0), fare):
+        for g, m in ex.map(lambda g: prova(g, url[g], v[g] if v.get(g) and len(v[g]) == 5 and v[g][3] == 2 and g not in vetrina else None) if time.time() < LIMITE else (g, 0), fare):
             if m == 0: continue
             fatti += 1
-            if m or not v.get(g) or len(v[g]) < 5: v[g] = m
+            if m or not v.get(g) or len(v[g]) < 6: v[g] = m
     print('guardati', fatti); scrivi(v)
 
 def scrivi(v):
     # La stessa identica immagine su tre profumi diversi e' un segnaposto del negozio, non una boccetta.
-    v.update({g: x for g, x in json.loads((D/'manuale/foto.json').read_text(encoding='utf8')).items() if isinstance(x, list)})   # scelte a mano: valgono sempre
-    n = C.Counter(x[4] for x in v.values() if x and len(x) == 5); v = {g: None if x and len(x) == 5 and n[x[4]] > 2 else x for g, x in v.items()}
+    v.update({g: x for g, x in json.loads((D/'manuale/foto.json').read_text(encoding='utf8')).items() if isinstance(x, list) and not (v.get(g) and v[g][0] == x[0])})   # scelte a mano: valgono sempre
+    n = C.Counter(x[4] for x in v.values() if x and len(x) > 4); v = {g: None if x and len(x) > 4 and n[x[4]] > 2 else x for g, x in v.items()}
     FILE.write_text(json.dumps(dict(sorted(v.items())), ensure_ascii=False, indent=0), encoding='utf8')
     # Prima quelle che si vedono subito (novita' e profumi facili da trovare), le altre in un secondo file.
     subito = {p[8] for f, m in (('novita', 0), ('profumi', 5)) for p in json.loads((SITO/(f+'.json')).read_text(encoding='utf8'))['profumi'] if p[9] >= m}
     for nome, serve in (('boccette', True), ('boccette-altre', False)):
-        (SITO/(nome+'.json')).write_text(json.dumps({g: x[:2] for g, x in sorted(v.items()) if x and (g in subito) == serve}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
-    s = [v.get(g) for g in subito]; print('in vista', len(s), '| con foto', sum(bool(x) for x in s), '| belle, senza scatola, con scatola', [sum(bool(x) and len(x) == 5 and x[3] == k for x in s) for k in (2, 1, 0)], '| in tutto', sum(bool(x) for x in v.values()))
+        (SITO/(nome+'.json')).write_text(json.dumps({g: x[:2]+x[5:6] for g, x in sorted(v.items()) if x and (g in subito) == serve}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+    s = [v.get(g) for g in subito]; print('in vista', len(s), '| con foto', sum(bool(x) for x in s), '| belle, senza scatola, con scatola', [sum(bool(x) and len(x) > 4 and x[3] == k for x in s) for k in (2, 1, 0)], '| in tutto', sum(bool(x) for x in v.values()))
 if __name__ == '__main__': main()

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { cerca, costruisci, estrai, incorpora, type Altri } from './dati'
 import { inNegozio, siTrova } from './negozi'
+import { ALTO, BASE, PIENO_A, PIENO_L, posa } from './pezzi/vetrina'
 import { calendario } from './pezzi/Promemoria'
 import { dolcezza, limiti, noteMalDiTesta, daRiascoltare, noteAmate, esito, famiglie, freno, giudizio, insieme, opposto, prossimo, rivelata, rivelazione, piuVicino, simili, tappaAperta, type Prova } from './logica'
 
@@ -153,5 +154,16 @@ describe('sensazioni', () => {
     const [a, b] = c.profumi.filter(p => p.tutte.some(n => c.note[n].nome === 'tuberosa')), m = (id: string, k: string, i: number) => ({ ...prova(id, 2, i), impressioni: [k] }), t = c.note.findIndex(n => n.nome === 'tuberosa')
     expect(noteMalDiTesta(c, [m(a.id, 'testa', 0)])).toEqual([]); expect(noteMalDiTesta(c, [m(a.id, 'testa', 0), m(b.id, 'testa', 1)])).toContain(t)
     expect(noteMalDiTesta(c, [m(a.id, 'testa', 0), m(b.id, 'testa', 1), m(a.id, 'notesta', 2)])).not.toContain(t)
+  })
+})
+
+describe('vetrina', () => {
+  it('ogni boccetta riempie lo stesso spazio e poggia sulla stessa linea', () => {
+    for (const m of [[400, 300, 600, 700, 1000, 255, 0], [100, 50, 900, 950, 1000, 240, 0], [300, 100, 500, 950, 700, 255, 1], [50, 400, 950, 700, 1600, 255, 0]] as const) {
+      const p = posa([...m]), n = (k: 'width' | 'left' | 'top') => parseFloat(p[k] as string) / 100, [x0, y0, x1, y1, a] = m.map(v => v / 1000), alta = n('width') / a / ALTO
+      const l = n('width') * (x1 - x0), h = alta * (y1 - y0)
+      expect(l).toBeLessThanOrEqual(PIENO_L + 1e-6); expect(h).toBeLessThanOrEqual(PIENO_A + 1e-6); expect(Math.max(l / PIENO_L, h / PIENO_A)).toBeCloseTo(1, 5)
+      expect(n('top') + alta * y1).toBeCloseTo(BASE, 5); expect(n('left') + n('width') * (x0 + x1) / 2).toBeCloseTo(.5, 5)
+    }
   })
 })

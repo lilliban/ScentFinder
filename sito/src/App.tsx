@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router'
 import { motion } from 'motion/react'
-import { carica, caricaBoccette, incorpora, type Boccette, type Catalogo } from './dati'
+import { carica, caricaBoccette, fotoMie, incorpora, ricordaMie, type Boccette, type Catalogo } from './dati'
 import { apri, useStato } from './memoria'
 import { avviaNuvola, conAccount, useNuvola } from './nuvola'
 import { Dati, FotoNegozi, useNovita } from './contesto'
@@ -43,10 +43,14 @@ function Barra({ percorso }: { percorso: string }) {
 }
 
 export function App() {
-  const [base, setC] = useState<Catalogo | null>(null), [boccette, setBoccette] = useState<Boccette>({}), [errore, setErrore] = useState(false), luogo = useLocation()
+  const [base, setC] = useState<Catalogo | null>(null), [boccette, setBoccette] = useState<Boccette>(fotoMie), [errore, setErrore] = useState(false), luogo = useLocation()
   const { aggiunti, benvenuto, senzaAccount } = useStato(), nuvola = useNuvola(), c = useMemo(() => base && incorpora(base, aggiunti), [base, aggiunti])
-  const avvia = () => { setErrore(false); Promise.all([carica(), apri()]).then(([x]) => { setC(x); avviaNuvola(); caricaBoccette('boccette').then(a => { setBoccette(a); caricaBoccette('boccette-altre').then(b => setBoccette({ ...b, ...a })) }) }).catch(() => setErrore(true)) }
+  const { prove } = useStato()
+  useEffect(() => { if (c) ricordaMie(boccette, [...new Set(prove.flatMap(p => c.per.get(p.profumo)?.gruppo ?? []))]) }, [c, prove, boccette])
+  const avvia = () => { setErrore(false); Promise.all([carica(), apri()]).then(([x]) => { setC(x); avviaNuvola() }).catch(() => setErrore(true)) }
   useEffect(avvia, [])
+  // Insieme al catalogo, non dopo: prima quelle in vetrina, poi tutte le altre.
+  useEffect(() => { caricaBoccette('boccette').then(a => { setBoccette(o => ({ ...o, ...a })); caricaBoccette('boccette-altre').then(b => setBoccette(o => ({ ...o, ...b, ...a }))) }) }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [luogo.pathname])
   if (errore) return <main className="attesa"><h1 className="t3">Il catalogo non si è caricato</h1><p>Controlla la connessione e riprova. I tuoi voti sono al sicuro sul dispositivo.</p><button className="link" onClick={avvia}>Riprova</button></main>
   if (!c) return <main className="attesa" aria-busy="true"><Boccetta livello={.5} larga={90} onda durata={1.2} /></main>

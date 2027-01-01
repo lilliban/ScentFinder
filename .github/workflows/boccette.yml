@@ -5,15 +5,15 @@ jobs:
   parte:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python scripts/aggiorna.py --offerte
         env: { GITHUB_TOKEN: '${{ github.token }}' }
-      - run: pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install --quiet open_clip_torch pillow
-      - run: python scripts/foto_profumi.py 2100 ${{ matrix.n }}/8
+      - run: pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install --quiet open_clip_torch pillow "rembg[cpu]"
+      - run: python scripts/foto_profumi.py 2500 ${{ matrix.n }}/16
         env: { MIN_DONNA: 2, MIN_ALTRI: 3 }
       - uses: actions/upload-artifact@v4
         with: { name: 'parte-${{ matrix.n }}', path: data/boccette.json }

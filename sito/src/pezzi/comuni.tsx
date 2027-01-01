@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import type { Profumo } from '../dati'
 import { FotoNegozi } from '../contesto'
+import { larghezza, posa } from './vetrina'
 import { salvaFoto, togliFoto, useFoto } from '../memoria'
 
 export const DOLCE = [.22, 1, .36, 1] as const
@@ -16,14 +17,20 @@ export function Bottone({ pieno = false, children, onClick, piccolo, premuto, di
   )
 }
 
-const rotte = new Set<string>()
-/** La tua foto, altrimenti quella del negozio. Se non c'e' nessuna delle due si vede una sagoma vuota: mai la boccetta di un altro. */
+const rotte = new Set<string>(), pronte = new Set<string>()
+const Sagoma = () => <svg className="sagoma" viewBox="0 0 200 380" aria-hidden="true"><path d="M88 70C88 130 20 190 20 275C20 340 50 372 100 372C150 372 180 340 180 275C180 190 112 130 112 70Z" /><circle cx="100" cy="28" r="20" /><path d="M87 48H113V70H87Z" /></svg>
+/** La tua foto, altrimenti quella del negozio messa in posa come le altre. Mentre arriva, o se manca, si vede una sagoma: mai un vuoto, mai la boccetta di un altro. */
 export function FotoProfumo({ p, className = '', grande = false }: { p: Pick<Profumo, 'nome' | 'gruppo'>; className?: string; grande?: boolean }) {
-  const mia = useFoto()[p.gruppo], negozio = useContext(FotoNegozi)[p.gruppo]?.[0], [, rifai] = useState(0)
+  const mia = useFoto()[p.gruppo], [foto, , m] = useContext(FotoNegozi)[p.gruppo] ?? [], [, rifai] = useState(0)
   if (mia) return <img className={`boccia vera ${className}`} src={mia} alt={`La boccetta di ${p.nome}`} />
-  if (negozio && !rotte.has(negozio)) return <img className={`boccia dal-negozio ${className}`} src={grande ? negozio.replace(/width=\d+/, 'width=700') : negozio.replace(/width=\d+/, 'width=300')} alt={`La boccetta di ${p.nome}`} loading={grande ? undefined : 'lazy'} decoding="async"
-    crossOrigin={negozio.includes('cdn.shopify.com') ? 'anonymous' : undefined} referrerPolicy="no-referrer" onError={() => { rotte.add(negozio); rifai(x => x + 1) }} />
-  return <span className={`boccia sagoma ${className}`} role="img" aria-label={`Foto di ${p.nome} non ancora trovata`}><svg viewBox="0 0 200 380"><path d="M88 70C88 130 20 190 20 275C20 340 50 372 100 372C150 372 180 340 180 275C180 190 112 130 112 70Z" /><circle cx="100" cy="28" r="20" /><path d="M87 48H113V70H87Z" /></svg></span>
+  const src = foto && !rotte.has(foto) ? foto.replace(/width=\d+/, 'width=' + larghezza(m, grande ? 640 : 320)) : null
+  return (
+    <span className={`boccia vetrina ${className}`} role="img" aria-label={src ? `La boccetta di ${p.nome}` : `Foto di ${p.nome} non ancora trovata`}>
+      {(!src || !pronte.has(src)) && <Sagoma />}
+      {src && <img key={src} className={(m ? 'posa' : 'intera') + (pronte.has(src) ? ' pronta' : '')} style={m ? posa(m) : undefined} src={src} alt="" loading={grande ? undefined : 'lazy'} decoding="async" crossOrigin={src.includes('cdn.shopify.com') ? 'anonymous' : undefined} referrerPolicy="no-referrer"
+        onLoad={() => { pronte.add(src); rifai(x => x + 1) }} onError={() => { rotte.add(foto!); rifai(x => x + 1) }} />}
+    </span>
+  )
 }
 /** Da dove viene la foto. */
 export function FonteFoto({ p }: { p: Pick<Profumo, 'gruppo'> }) {

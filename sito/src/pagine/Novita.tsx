@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from 'react'
+import { useContext, useEffect, useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import type { Genere, Novita as DatiNovita, Riga } from '../dati'
 import { cambia, useStato } from '../memoria'
-import { maiuscola, useDati, useNovita } from '../contesto'
+import { FotoNegozi, maiuscola, useDati, useNovita } from '../contesto'
 import { Bottone, FotoProfumo } from '../pezzi/comuni'
 
 export const GENERE: Record<Genere, string> = { donna: 'femminile', uomo: 'maschile', unisex: 'unisex', '?': 'genere non indicato' }
@@ -20,7 +20,8 @@ export function Novita() {
   const metti = (k: string, v: string) => setQ(o => { const n = new URLSearchParams(o); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
   const va = (v: Voce, salta?: string) => (f.forse || v.tipo !== 'forse') && (salta === 'marca' || !f.marca || v.r[2] === f.marca) && (salta === 'genere' || !f.genere || v.genere === f.genere) && (salta === 'famiglia' || !f.famiglia || v.fam === f.famiglia)
     && (salta === 'nota' || !f.nota || v.note.includes(f.nota)) && (salta === 'anno' || !f.anno || String(v.anno) === f.anno)
-  const viste = tutte.filter(v => va(v)).sort((a, b) => (b.anno ?? 9999) - (a.anno ?? 9999) || ORDINE[a.genere] - ORDINE[b.genere] || b.r[9] - a.r[9])
+  const foto = useContext(FotoNegozi), brutta = (v: Voce) => { const x = foto[v.r[8]]; return !x ? 2 : x[2]?.[6] === 2 ? 1 : 0 }   // senza foto o con la scatola: in fondo
+  const viste = tutte.filter(v => va(v)).sort((a, b) => (b.anno ?? 9999) - (a.anno ?? 9999) || brutta(a) - brutta(b) || ORDINE[a.genere] - ORDINE[b.genere] || b.r[9] - a.r[9])
   // Ogni elenco mostra solo scelte che danno risultati con gli altri filtri.
   const scelte = (k: string, di: (v: Voce) => (string | null)[], nome: (s: string) => string, ordina: (a: [string, number], b: [string, number]) => number) => [...conta(tutte.filter(v => va(v, k)).flatMap(di))].sort(ordina).map(([v, n]) => <option key={v} value={v}>{nome(v)} ({n})</option>)
   const az = (a: [string, number], b: [string, number]) => a[0].localeCompare(b[0], 'it'), piu = (a: [string, number], b: [string, number]) => b[1] - a[1]
