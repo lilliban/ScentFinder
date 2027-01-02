@@ -14,6 +14,7 @@ import { Erbario, Ingrediente } from './pagine/Erbario'
 import { SchedaProfumo } from './pagine/SchedaProfumo'
 import { Confronto } from './pagine/Confronto'
 import { Gusto } from './pagine/Gusto'
+import { Parole } from './pagine/Parole'
 import { Fonti } from './pagine/Fonti'
 import { Promemoria } from './pezzi/Promemoria'
 import { UnaNovita } from './pagine/UnaNovita'
@@ -23,7 +24,7 @@ import { Accedi } from './pagine/Accedi'
 import { CambiaMio, Miei } from './pagine/Miei'
 
 const VOCI = [['/', 'Prova'], ['/novita', 'Novità'], ['/voti', 'Voti'], ['/erbario', 'Erbario'], ['/gusto', 'Gusto']] as const
-const sezione = (p: string) => p.startsWith('/vot') ? '/voti' : p.startsWith('/novita') ? '/novita' : p.startsWith('/erbario') || p.startsWith('/profumo') || p.startsWith('/confronto') ? '/erbario' : p.startsWith('/gusto') || p.startsWith('/miei') || p.startsWith('/accedi') || p.startsWith('/fonti') ? '/gusto' : '/'
+const sezione = (p: string) => p.startsWith('/vot') ? '/voti' : p.startsWith('/novita') ? '/novita' : p.startsWith('/erbario') || p.startsWith('/profumo') || p.startsWith('/confronto') || p.startsWith('/parole') ? '/erbario' : p.startsWith('/gusto') || p.startsWith('/miei') || p.startsWith('/accedi') || p.startsWith('/fonti') ? '/gusto' : '/'
 
 function Barra({ percorso }: { percorso: string }) {
   const s = sezione(percorso), { dati } = useNovita(), { novitaViste } = useStato()
@@ -79,6 +80,7 @@ export function App() {
             <Route path="/profumo/:id" element={<SchedaProfumo />} />
             <Route path="/confronto/:a/:b" element={<Confronto />} />
             <Route path="/gusto" element={<Gusto />} />
+            <Route path="/parole" element={<Parole />} />
             <Route path="/fonti" element={<Fonti />} />
             <Route path="*" element={<Oggi />} />
           </Routes>

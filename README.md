@@ -4,7 +4,9 @@ Catalogo di profumi con famiglie olfattive e note, base del sistema di raccomand
 
 ## Schema
 - **Profumo**: id, nome, marca, concentrazione, anno, creatore, articolo Wikipedia. `gruppo` unisce le concentrazioni dello stesso profumo.
-- **Nota**: nome italiano e la sua **famiglia** (11 in tutto).
+- **Nota**: nome italiano, la sua **famiglia** (11 in tutto) e le **sfumature**: la vaniglia e' meta' ambrata e meta' gourmand. Stanno in `data/manuale/sfaccettature.txt`.
+- **Accordo**: note che insieme fanno un odore riconoscibile (chypre, fougère, ambrato...). Regole in `sito/src/accordi.ts`.
+- **Parola**: come si dice cio' che si sente (cremoso, cipria...), collegata alle note che lo spiegano. In `sito/src/parole.ts`.
 - **Profumo - ha nota - Nota**: `note` = [testa, cuore, fondo, senza strato], indici nella tabella `note`.
 - **Profumo - profilo - Famiglia**: `profilo` = quota di ogni famiglia; `famiglia` e `seconda` sono le dominanti, **stimate dalle note** e corrette per quanto ogni famiglia e' comune. Non sono la classificazione ufficiale della marca.
 - `negozi`: conteggio di pagine di negozi e codici a barre, indizio di quanto e' facile trovarlo.
@@ -34,6 +36,8 @@ npm run build    # versione da pubblicare, in sito/dist
 ```
 
 - `scripts/prepara_sito.py` prende dal catalogo solo i profumi femminili e scrive `sito/public/dati/profumi.json`. Il genere e' una stima da nomi e link dei negozi; si corregge con `"genere"` in `data/manuale/aggiunte.json`.
+- Ogni voto parla delle note che si sentono in quel momento: subito la testa, dopo 2 ore il cuore, dopo 6 il fondo.
+- Sfumature, accordi e tempi seguono le idee di Giorgia Martone, *La grammatica dei profumi*, Gribaudo. Testi, pesi e regole sono nostri.
 - `sito/src/logica.ts` contiene le regole: tappe di voto, note svelate il giorno dopo alle 9, famiglie che piacciono o no, prossimo profumo.
 - Al primo accesso si aggiungono i profumi che si hanno gia' (`src/pagine/Miei.tsx`), poi dalla pagina Gusto. La ricerca usa anche `public/dati/altri.json`, cioe' tutto il catalogo; i consigli restano femminili.
 - Voti e foto stanno nel browser (IndexedDB). Se in `src/firebase.ts` c'e' un progetto Firebase, compaiono accesso e sincronizzazione: vedi `ACCOUNT.md`. `src/fondi.ts` unisce i dati di due dispositivi, `src/nuvola.ts` decide quando salvare, `src/servizio.ts` parla con Firebase.

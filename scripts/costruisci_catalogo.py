@@ -1,6 +1,6 @@
 """Fonte grezza + correzioni + Wikidata + aggiunte a mano -> data/catalogo.json
 Uso: python scripts/costruisci_catalogo.py"""
-import csv, gzip, html, json, re, sys, unicodedata, collections as C
+import csv, gzip, html, json, math, re, sys, unicodedata, collections as C
 from pathlib import Path
 csv.field_size_limit(10**9)
 D = Path(__file__).resolve().parent.parent / 'data'
@@ -10,6 +10,14 @@ FAM = {'zitrus':'agrumata','blumig':'floreale','fruchtig':'fruttata','wuerzig':'
 FAMIGLIE = list(FAM.values())
 STRATI = {'top':0, 'heart':1, 'base':2, 'unlayered':3}
 PESO = [1, 1, 1.2, 1]                 # il fondo dura di piu' sulla pelle
+S = lambda x: set(x.split(','))
+BIANCHI = S("gelsomino,gelsomino sambac,tuberosa,fiori d'arancio,neroli,gardenia,ylang-ylang,frangipane,tiaré")
+VANIGLIE, RESINE = S('vaniglia,vaniglia del Madagascar,bacca di vaniglia'), S('labdano,benzoino,opoponax,storace,balsamo del Perù,balsamo del Tolù,mirra,accordo ambrato')
+DOLCI = S("caramello,pralina,cacao,cioccolato,caffè,miele,zucchero,zucchero filato,zucchero di canna,marshmallow,caramella mou,sciroppo d'acero,nocciola,pistacchio,latte,panna,mandorla,cocco")
+def accordo(nomi):
+    """Famiglie rafforzate da un accordo riconoscibile. Le stesse regole, piu' complete, stanno in sito/src/accordi.ts."""
+    d = len(nomi & DOLCI)
+    return ['floreale']*(len(nomi & BIANCHI) > 2) + ['gourmand']*(d > 1) + ['ambrata']*(bool(nomi & VANIGLIE and nomi & RESINE) and d < 2)
 MIN_NOTE = 3
 # Wikidata mescola nasi, marche, celebrita' e designer di flaconi: tengo solo profumieri
 NASI = set('''Alberto Morillas|Annick Ménardo|Antonio Gardoni|Bogdan Wójcik|Carlos Benaim|Cristiano Canali|David Apel|Delphine Jelk
@@ -35,6 +43,21 @@ def leggi_note():
                 k, v = c.split('=', 1); assert k not in t, 'doppione '+k
                 t[k] = (v, f)
     return t
+
+SIGLE = dict(zip('agr flo fru spe ver leg amb gou mus fre cuo'.split(), range(11)))
+SPARTIZIONE = {1: [1], 2: [.7, .3], 3: [.6, .25, .15], 4: [.55, .2, .15, .1]}
+def leggi_sfumature():
+    """nota -> {famiglia: peso}: la prima e' la principale."""
+    r = {}
+    for riga in (D/'manuale/sfaccettature.txt').read_text(encoding='utf8').splitlines():
+        if not riga or riga[0] == '#': continue
+        for v in riga.split(';'):
+            k, x = v.strip().split('='); assert k not in r, 'doppione '+k; x = x.split(); d = {}
+            fissi = {SIGLE[y.split(':')[0]]: float(y.split(':')[1]) for y in x if ':' in y}; liberi = [SIGLE[y] for y in x if ':' not in y]; resto = 1-sum(fissi.values())
+            for f, w in zip(liberi, SPARTIZIONE.get(len(liberi), [])): d[f] = round(w*resto, 3)
+            d.update(fissi); assert abs(sum(d.values())-1) < .01, k
+            r[k] = d
+    return r
 
 def leggi_wikidata():
     per = {}
@@ -119,16 +142,23 @@ def main():
         x = dict(x); da = x.pop('note_da', None)
         if da in ids: ids[i]['note'] = ids[da]['note']
         ids[i].update(x)
+    sfu = leggi_sfumature(); ignote = set(sfu)-set(note_i); assert len(ignote) < 12, ignote
+    for n in note:
+        if n[0] in sfu: n[1] = next(iter(sorted(sfu[n[0]], key=lambda f: -sfu[n[0]][f]))) if n[0] not in ('vaniglia', 'vaniglia del Madagascar', 'bacca di vaniglia') else SIGLE['amb']; n.append([[f, w] for f, w in sfu[n[0]].items()])
+    # Una nota presente ovunque (muschio, patchouli) dice poco: pesa meno di una rara. Pesi scelti su 59 profumi noti con verifica incrociata.
+    uso = C.Counter(n for p in prof for n in {x for s in p['note'] for x in s}); rar = {n: (math.log(len(prof)/q)+.3)**.6 for n, q in uso.items()}
     # profilo per famiglia e famiglia dominante (corretta per quanto ogni famiglia e' comune ovunque)
     for p in prof:
         v = [0]*len(FAMIGLIE)
         for i, s in enumerate(p['note']):
             for n in s:
-                if note[n][1] >= 0: v[note[n][1]] += PESO[i]
+                for f, w in (note[n][2] if len(note[n]) > 2 else [[note[n][1], 1]] if note[n][1] >= 0 else []): v[f] += w*PESO[i]*rar[n]
+        t = sum(v)
+        for f in accordo({note[n][0] for s in p['note'] for n in s}): v[FAMIGLIE.index(f)] += .12*t   # piu' note dello stesso accordo contano piu' della loro somma
         t = sum(v); p['profilo'] = [round(x/t, 3) for x in v]
     media = [sum(p['profilo'][i] for p in prof)/len(prof) for i in range(len(FAMIGLIE))]
     for p in prof:
-        o = sorted(range(len(FAMIGLIE)), key=lambda i: -p['profilo'][i]/media[i]**.5)
+        o = sorted(range(len(FAMIGLIE)), key=lambda i: -p['profilo'][i]/media[i]**.3)
         p['famiglia'] = o[0]; p['seconda'] = o[1] if p['profilo'][o[1]] else None
     prof.sort(key=lambda p: p['id'])
     versione = next(iter(re.findall(r'd-\d{8}-\d{4}', (D/'raw/VERSIONE').read_text())), '?')

@@ -6,6 +6,8 @@ import { TAPPE, opposto, piuVicino, simili, type Motivo } from '../logica'
 import { cambiaProva, useStato } from '../memoria'
 import { elenco, miniNota, maiuscola, useDati, useScoperti } from '../contesto'
 import { Bottone, DOLCE, Entra, FonteFoto, FotoProfumo, ScattaFoto, Scheda } from '../pezzi/comuni'
+import { CosaSentivi } from '../pezzi/Parole'
+import { CheProfumo } from '../pezzi/CheProfumo'
 import { Impressioni } from '../pezzi/Impressioni'
 import { cifra, nomePiace } from '../pezzi/QuantoPiace'
 import { CosaTiPiace } from '../pezzi/NoteAmate'
@@ -58,13 +60,15 @@ export function SchedaProfumo() {
       <div className="blocchi">
         {mia?.motivo === 'mio' && <Entra><h2 className="t3">È tra i tuoi</h2><p>{mia.voti.sei ? `Hai detto: ${nomePiace(mia.voti.sei.piace).toLowerCase()}.` : 'Non mi hai ancora detto quanto ti piace.'}</p><p><Link to={`/miei/${encodeURIComponent(p.id)}`}>{mia.voti.sei ? 'Cambia voto' : 'Votalo'}</Link></p></Entra>}
         {mia && mia.motivo !== 'mio' && <Entra><h2 className="t3">I tuoi voti, {mia.dove === 'pelle' ? 'sulla pelle' : 'sul cartoncino'}</h2>
-          <dl className="numeri">{TAPPE.map(t => <div key={t}><dd className="t2">{mia.voti[t] ? cifra(mia.voti[t]!.piace) : 'n.d.'}</dd><dt className="piccolo-testo tenue">{TITOLO[t]}</dt></div>)}</dl>
+          <dl className="numeri">{(mia.id.startsWith('p') ? TAPPE.filter(t => mia.voti[t]) : TAPPE).map(t => <div key={t}><dd className="t2">{mia.voti[t] ? cifra(mia.voti[t]!.piace) : 'n.d.'}</dd><dt className="piccolo-testo tenue">{mia.id.startsWith('p') ? 'Nel complesso' : TITOLO[t]}</dt></div>)}</dl>
           {andamento && <p>{andamento}</p>}{ultimo && <p>{ultimo === 'si' ? 'All’ultimo voto lo sentivi ancora bene.' : ultimo === 'appena' ? 'All’ultimo voto lo sentivi appena.' : 'All’ultimo voto era sparito.'}</p>}
           {commento && <p>{commento.testo ? <>Ti hanno detto: «{commento.testo}»</> : commento.tipo === 'bene' ? 'A qualcuno è piaciuto.' : 'A qualcuno non è piaciuto.'}</p>}<p className="tenue">{PERCHE[mia.motivo]}</p></Entra>}
+        <CheProfumo p={p} />
         {(p.creatore || p.anno || p.wiki) && <Entra><h2 className="t3">La storia</h2>
           <p>{p.creatore ? `Creato da ${elenco(p.creatore.split(', '))} per ${p.marca}${p.anno ? ' nel ' + p.anno : ''}.` : p.anno ? `${p.marca} lo ha presentato nel ${p.anno}.` : ''}</p>
           {p.wiki && <p><a href={p.wiki} target="_blank" rel="noreferrer">Leggi la sua storia su Wikipedia</a></p>}<p className="piccolo-testo tenue">Fonte: {p.wiki ? 'Wikidata e riechtteuer.com' : 'riechtteuer.com, da negozi e marche'}</p></Entra>}
       </div>
+      {mia && <CosaSentivi key={'s' + mia.id} p={p} prova={mia} />}
       {mia && <Impressioni key={mia.id} prova={mia} />}
       {mia && <CosaTiPiace p={p} prova={mia} />}
       <Entra><h2 className="t3">Gli ingredienti</h2><p className="tenue">Più grandi quelli delle famiglie più presenti. Tocca per vedere chi altro li usa.</p>

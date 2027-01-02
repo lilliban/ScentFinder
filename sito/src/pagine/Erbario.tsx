@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { motion } from 'motion/react'
 import { doveSiSente, esito, insieme } from '../logica'
-import { chiaveNota, fotoNota, miniNota, maiuscola, useDati, useLargo, useScoperti, type Provato } from '../contesto'
-import { CURIOSITA } from '../curiosita'
+import { chiaveNota, elenco, fotoNota, miniNota, maiuscola, useDati, useLargo, useScoperti, type Provato } from '../contesto'
+import { paroleDellaNota } from '../parole'
+import { CURIOSITA, ricostruita } from '../curiosita'
 import { Bottone, DOLCE, Entra, Scheda } from '../pezzi/comuni'
 import { useIdPulito } from '../pezzi/Boccetta'
 
@@ -21,7 +22,7 @@ export function Erbario() {
   const provati = new Set(scoperti.map(s => s.p.id))
   return (
     <div className="pagina larga">
-      <h1 className="t2">Erbario</h1>
+      <header><h1 className="t2">Erbario</h1><p className="tenue">Nuovo in questo mondo? Inizia da <Link to="/parole">le parole del profumo</Link>.</p></header>
       <input className="campo" type="search" value={cerca} onChange={e => setCerca(e.target.value)} placeholder="Cerca un ingrediente o un profumo" aria-label="Cerca un ingrediente o un profumo" />
       {!q && scoperti.length > 0 && <section><h2 className="t3">I profumi che hai scoperto</h2><div className="schede">{[...scoperti].reverse().slice(0, 8).map(s => <Scheda key={s.p.id} p={s.p} stato={COME[esito(s.prova)!]} />)}</div></section>}
       {profumi.length > 0 && <section><h2 className="t3">Profumi</h2><div className="schede">{profumi.map(p => <Scheda key={p.id} p={p} stato={provati.has(p.id) ? 'provato' : undefined} />)}</div></section>}
@@ -64,7 +65,8 @@ export function Ingrediente() {
   const u = fotoNota(nome), k = chiaveNota(nome), cur = k && CURIOSITA[k], dove = doveSiSente(c, n), quanti = c.con[n].length
   const miei = scoperti.filter(s => s.p.tutte.includes(n)), ids = new Set(miei.map(s => s.p.id))
   const visti = new Set<string>(), altri = c.con[n].map(i => c.profumi[i]).filter(p => !ids.has(p.id)).sort((a, b) => b.negozi - a.negozi).filter(p => !visti.has(p.gruppo) && visti.add(p.gruppo))
-  const intro = <><h1 className="t1">{maiuscola(nome)}</h1><p>Famiglia {c.note[n].fam >= 0 ? c.famiglie[c.note[n].fam] : 'non indicata'}. È in {quanti.toLocaleString('it')} {quanti === 1 ? 'profumo' : 'profumi'} del catalogo{dove && `, ${dove}`}.</p>{cur && <p>{cur.testo}</p>}</>
+  const altre = c.note[n].sfumature.filter(([f]) => f !== c.note[n].fam).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f]) => c.famiglie[f]), dire = paroleDellaNota(c, n).slice(0, 4), muta = ricostruita(k)
+  const intro = <><h1 className="t1">{maiuscola(nome)}</h1><p>Famiglia {c.note[n].fam >= 0 ? c.famiglie[c.note[n].fam] : 'non indicata'}{altre.length > 0 && `, con una sfumatura ${elenco(altre)}`}. È in {quanti.toLocaleString('it')} {quanti === 1 ? 'profumo' : 'profumi'} del catalogo{dove && `, ${dove}`}.</p>{cur && <p>{cur.testo}</p>}{muta && !/ricostru|laboratorio|altre molecole/.test(cur ? cur.testo : '') && <p>{muta}</p>}{dire.length > 0 && <p>Per descrivere questo odore puoi dire: {elenco(dire)}. <Link to="/parole">Cosa vogliono dire</Link></p>}</>
   return (
     <div className="ingrediente">
       {largo && u && soci.length > 1 ? <div className="pagina larga duo"><div>{intro}<p className="tenue">Nel ventaglio, gli ingredienti che lo accompagnano più spesso. Scegline uno per aprirlo.</p></div><Ventaglio key={nome} foto={u} soci={soci} /></div>

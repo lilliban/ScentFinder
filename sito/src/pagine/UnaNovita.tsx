@@ -5,6 +5,7 @@ import { concentrazione, estrai, incorpora } from '../dati'
 import { cambia, scegli, useStato } from '../memoria'
 import { Dati, elenco, maiuscola, miniNota, useDati, useNovita } from '../contesto'
 import { Bottone, DOLCE, FonteFoto, FotoProfumo } from '../pezzi/comuni'
+import { CheProfumo } from '../pezzi/CheProfumo'
 import { Piramide } from '../pezzi/Piramide'
 import { GENERE, voci } from './Novita'
 
@@ -30,6 +31,7 @@ export function UnaNovita() {
           </motion.div>
           {note ? <Piramide p={p} svela={false} /> : <p className="tenue">Le note non sono ancora state pubblicate. Appena arrivano le trovi qui.</p>}
         </div>
+        {note && <CheProfumo p={p} />}
         {note && <section><h2 className="t3">Di cosa è fatto</h2><div className="fiori">{p.tutte.map(n => { const nome = c.note[n].nome, u = miniNota(nome), x = <>{u ? <img src={u} alt="" loading="lazy" /> : <span className="vuota" />}<span className="nota-t">{nome}</span><span className="piccolo-testo tenue">{c.note[n].fam >= 0 ? c.famiglie[c.note[n].fam] : ''}</span></>
           return <div key={n}>{base.note.some(y => y.nome === nome) ? <Link to={`/erbario/${encodeURIComponent(nome)}`}>{x}</Link> : <span className="ferma">{x}</span>}</div> })}</div></section>}
       </div>

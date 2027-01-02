@@ -6,7 +6,10 @@ export interface Profumo {
   tutte: number[]
   gruppo: string; negozi: number; fam: number; fam2: number | null
 }
-export interface Nota { nome: string; fam: number }
+/** sfumature: [famiglia, peso], la somma fa 1. La vaniglia e' meta' ambrata e meta' gourmand. */
+export interface Nota { nome: string; fam: number; sfumature: [number, number][] }
+export type NotaGrezza = [string, number, [number, number][]?]
+const nota = ([nome, fam, s]: NotaGrezza): Nota => ({ nome, fam, sfumature: s ?? (fam >= 0 ? [[fam, 1]] : []) })
 export interface Catalogo {
   versione: string; famiglie: string[]; note: Nota[]; profumi: Profumo[]
   per: Map<string, Profumo>
@@ -14,7 +17,7 @@ export interface Catalogo {
   con: number[][]
 }
 export type Riga = [string, string, string, string, number | null, string | null, string | null, number[][], string, number, number, number | null]
-export interface Grezzo { versione: string; famiglie: string[]; note: [string, number][]; profumi: Riga[] }
+export interface Grezzo { versione: string; famiglie: string[]; note: NotaGrezza[]; profumi: Riga[] }
 
 export function costruisci(g: Grezzo): Catalogo {
   const con: number[][] = g.note.map(() => [])
@@ -23,12 +26,12 @@ export function costruisci(g: Grezzo): Catalogo {
     for (const n of tutte) con[n].push(i)
     return { id: r[0], nome: r[1], marca: r[2], conc: r[3], anno: r[4], creatore: r[5], wiki: r[6], note: r[7], tutte, gruppo: r[8], negozi: r[9], fam: r[10], fam2: r[11] }
   })
-  return { versione: g.versione, famiglie: g.famiglie, note: g.note.map(([nome, fam]) => ({ nome, fam })), profumi, per: new Map(profumi.map(p => [p.id, p])), con }
+  return { versione: g.versione, famiglie: g.famiglie, note: g.note.map(nota), profumi, per: new Map(profumi.map(p => [p.id, p])), con }
 }
 
 /** Un profumo fuori dal catalogo femminile, con le sue note accanto: resta leggibile anche se il catalogo cambia. */
-export interface Extra { riga: Riga; note: [string, number][] }
-export interface Altri { note: [string, number][]; profumi: Riga[] }
+export interface Extra { riga: Riga; note: NotaGrezza[] }
+export interface Altri { note: NotaGrezza[]; profumi: Riga[] }
 export function estrai(a: Altri, r: Riga): Extra {
   const usate = [...new Set(r[7].flat())]
   return { riga: r.map((x, i) => i === 7 ? r[7].map(s => s.map(n => usate.indexOf(n))) : x) as Riga, note: usate.map(n => a.note[n]) }
@@ -37,7 +40,7 @@ export function incorpora(c: Catalogo, extra: Extra[]): Catalogo {
   const nuovi = extra.filter(e => !c.per.has(e.riga[0])); if (!nuovi.length) return c
   const note = [...c.note], con = c.con.map(x => [...x]), profumi = [...c.profumi], dove = new Map(note.map((n, i) => [n.nome, i]))
   for (const { riga: r, note: sue } of nuovi) {
-    const idx = sue.map(([nome, fam]) => { let i = dove.get(nome); if (i === undefined) { i = note.length; note.push({ nome, fam }); con.push([]); dove.set(nome, i) } return i })
+    const idx = sue.map(x => { const nome = x[0]; let i = dove.get(nome); if (i === undefined) { i = note.length; note.push(nota(x)); con.push([]); dove.set(nome, i) } return i })
     const strati = r[7].map(s => s.map(n => idx[n])), tutte = [...new Set(strati.flat())]
     for (const n of tutte) con[n].push(profumi.length)
     profumi.push({ id: r[0], nome: r[1], marca: r[2], conc: r[3], anno: r[4], creatore: r[5], wiki: r[6], note: strati, tutte, gruppo: r[8], negozi: r[9], fam: r[10], fam2: r[11] })

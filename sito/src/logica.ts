@@ -1,14 +1,15 @@
 import type { Catalogo, Profumo } from './dati'
+import { spiega } from './parole'
 
 export type Tappa = 'subito' | 'due' | 'sei'
 export type Dove = 'pelle' | 'cartoncino'
 export type Sento = 'si' | 'appena' | 'no'
 /** da 1 a 5, anche con il mezzo punto */
-export interface Voto { piace: number; sento?: Sento; commento?: { tipo: 'bene' | 'male' | 'nessuno'; testo: string }; quando: number }
+export interface Voto { piace: number; sento?: Sento; commento?: { tipo: 'bene' | 'male' | 'nessuno'; testo: string }; /** chiavi di PAROLE: cosa sente in quel momento */ parole?: string[]; quando: number }
 /** mio: lo avevi gia', quindi niente prova alla cieca. scelto: preso dalle novita'.
  *  ricordo: annusato in passato, voto incerto. riascolto: la prova vera di un ricordo. */
 export type Motivo = 'scoperta' | 'riprova' | 'affine' | 'mio' | 'scelto' | 'ricordo' | 'riascolto'
-export interface Prova { id: string; profumo: string; inizio: number; dove: Dove; motivo: Motivo; voti: Partial<Record<Tappa, Voto>>; vista?: boolean; mio?: boolean; /** note che ha detto di amare in questo profumo */ amate?: string[]; /** chiavi di IMPRESSIONI */ impressioni?: string[]; appunti?: string; /** ultima modifica */ agg?: number }
+export interface Prova { id: string; profumo: string; inizio: number; dove: Dove; motivo: Motivo; voti: Partial<Record<Tappa, Voto>>; vista?: boolean; mio?: boolean; /** note che ha detto di amare in questo profumo */ amate?: string[]; /** chiavi di IMPRESSIONI */ impressioni?: string[]; appunti?: string; /** chiavi di PAROLE aggiunte dopo, sul profumo intero */ parole?: string[]; /** ultima modifica */ agg?: number }
 
 const ORA = 3_600_000
 export const TAPPE: Tappa[] = ['subito', 'due', 'sei']
@@ -72,8 +73,9 @@ export function daRiascoltare(c: Catalogo, prove: Prova[]) {
 /** [chiave, testo, chiave che la esclude] */
 export const IMPRESSIONI: [string, string, string?][] = [['dolce', 'Troppo dolce', 'aspro'], ['aspro', 'Troppo aspro', 'dolce'], ['forte', 'Troppo forte'], ['nausea', 'Mi nausea'], ['testa', 'Mi fa venire mal di testa', 'notesta'], ['notesta', 'Niente mal di testa', 'testa'], ['dura', 'Dura tantissimo', 'presto'], ['presto', 'Sparisce presto', 'dura'], ['vestiti', 'Resta sui vestiti']]
 const DOLCE: Record<string, number> = { gourmand: 1, fruttata: .4, ambrata: .3 }
+const dolceNota = (c: Catalogo, n: number) => c.note[n].sfumature.reduce((t, [f, w]) => t + w * (DOLCE[c.famiglie[f]] ?? 0), 0)
 /** Quanta parte del profumo e' dolce, da 0 a 1. Agrumi, legni, spezie e note verdi la abbassano. */
-export const dolcezza = (c: Catalogo, p: Profumo) => p.tutte.length ? p.tutte.reduce((t, n) => t + (DOLCE[c.famiglie[c.note[n].fam]] ?? 0), 0) / p.tutte.length : 0
+export const dolcezza = (c: Catalogo, p: Profumo) => p.tutte.length ? p.tutte.reduce((t, n) => t + dolceNota(c, n), 0) / p.tutte.length : 0
 /** Entro quali limiti di dolcezza stare, imparati da "troppo dolce" e "troppo aspro". */
 export function limiti(c: Catalogo, prove: Prova[]) {
   const di = (k: string) => { const x = prove.filter(p => p.impressioni?.includes(k)).flatMap(p => { const q = c.per.get(p.profumo); return q ? [dolcezza(c, q)] : [] }); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : null }
@@ -85,18 +87,62 @@ export function noteMalDiTesta(c: Catalogo, prove: Prova[]) {
   for (const n of di('testa')) k.set(n, (k.get(n) ?? 0) + 1)
   return [...k].filter(([n, q]) => q > 1 && !ok.has(n)).sort((a, b) => b[1] - a[1]).map(([n]) => n)
 }
-const PESO_RICORDO = .35, PESO_AMATA = 1.5
-/** Ogni nota con quanto pesa: voti veri, ricordi (poco), note toccate a mano (molto). */
+/** Che parte del profumo si sente a ogni voto. Righe: momento. Colonne: testa, cuore, fondo, note senza posizione.
+ *  La testa svanisce presto, il cuore esce dopo un paio d'ore, il fondo resta anche il giorno dopo. */
+const FASE: Record<Tappa, number[]> = { subito: [1, .5, .15, .6], due: [.15, 1, .5, .7], sei: [0, .45, 1, .7] }
+const PESO_RICORDO = .35, PESO_AMATA = 1.5, PESO_PAROLA = .8
+/** Un giudizio dato a memoria riguarda il profumo intero, non un momento. */
+const intero = (p: Prova) => p.motivo === 'mio' || p.motivo === 'ricordo' || p.id.startsWith('p')
+/** Il giudizio su una nota: [quanto piace, quanto ci si puo' fidare]. Conta il voto dato quando quella nota si sentiva davvero. */
+function suNota(p: Prova, q: Profumo, n: number): [number, number] {
+  const g = giudizio(p); if (g === null) return [0, 0]
+  if (intero(p)) return [g, p.motivo === 'ricordo' ? PESO_RICORDO : 1]
+  const strati = [0, 1, 2, 3].filter(i => q.note[i]?.includes(n)); let s = 0, w = 0
+  for (const t of TAPPE) { const v = p.voti[t]; if (!v) continue; const x = PESO[t] * Math.max(...strati.map(i => FASE[t][i])); s += x * ((v.piace - 3) / 2 + (v.commento?.tipo === 'bene' ? .1 : v.commento?.tipo === 'male' ? -.1 : 0)); w += x }
+  return w ? [s / w, w / 3] : [0, 0]
+}
+/** Le parole usate per descriverlo, momento per momento, con quanto piaceva in quel momento. */
+export function paroleDette(p: Prova): { tappa: Tappa | null; parole: string[]; g: number | null }[] {
+  const x = TAPPE.flatMap(t => { const v = p.voti[t]; return v?.parole?.length ? [{ tappa: t as Tappa | null, parole: v.parole, g: (v.piace - 3) / 2 as number | null }] : [] })
+  return p.parole?.length ? [...x, { tappa: null, parole: p.parole, g: giudizio(p) }] : x
+}
+/** Le parole che tornano nei profumi che piacciono (segno 1) o che non convincono (segno -1): almeno due profumi, e non in entrambi i casi. */
+export function paroleRicorrenti(prove: Prova[], segno: 1 | -1) {
+  const k = new Map<string, number>()
+  for (const p of prove) for (const [w, v] of new Map(paroleDette(p).flatMap(d => d.g === null ? [] : d.parole.map(w => [w, d.g!] as const)))) if (v * segno >= .25) k.set(w, (k.get(w) ?? 0) + 1); else if (v * segno <= -.25) k.set(w, (k.get(w) ?? 0) - 1)
+  return [...k].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([w]) => w)
+}
+/** Di quanto cambia il voto tra l'inizio e le ore dopo, in media. null finche' i profumi seguiti nel tempo sono meno di tre. */
+export function cambioNelTempo(prove: Prova[]): number | null {
+  const x = prove.flatMap(p => { const a = p.voti.subito, b = p.voti.sei ?? p.voti.due; return a && b ? [b.piace - a.piace] : [] })
+  return x.length < 3 ? null : x.reduce((s, y) => s + y, 0) / x.length
+}
+/** Ogni nota con quanto pesa: voti veri, ricordi (poco), note toccate a mano (molto), parole usate per descriverlo. */
 function* segnali(c: Catalogo, prove: Prova[]): Generator<{ n: number; g: number; w: number; p: Prova; amata: boolean }> {
   const ricordi = new Set(daRiascoltare(c, prove))
   for (const p of prove) {
     const q = c.per.get(p.profumo); if (!q || p.motivo === 'ricordo' && !ricordi.has(p)) continue
-    const g = giudizio(p)
     for (const n of q.tutte) {
-      if (g !== null) yield { n, g, w: p.motivo === 'ricordo' ? PESO_RICORDO : 1, p, amata: false }
+      const [x, w] = suNota(p, q, n); if (w) yield { n, g: x, w, p, amata: false }
       if (p.amate?.includes(c.note[n].nome)) yield { n, g: 1, w: PESO_AMATA, p, amata: true }
     }
+    // Se dice "cipriato" e gli piace, il merito va alle note che danno la cipria piu' che alle altre.
+    for (const d of paroleDette(p)) { const g = d.g; if (g === null || Math.abs(g) < .2) continue
+      for (const k of d.parole) { const x = spiega(c, q, k); for (const n of x) yield { n, g, w: (p.motivo === 'ricordo' ? PESO_RICORDO : 1) * PESO_PAROLA / Math.sqrt(x.length), p, amata: false } } }
   }
+}
+/** Il profumo come miscela di famiglie, sfumature comprese. Le note rare contano piu' di quelle che stanno ovunque. */
+const profili = new WeakMap<Profumo, number[]>()
+export function profilo(c: Catalogo, p: Profumo) {
+  let v = profili.get(p); if (v) return v
+  v = c.famiglie.map(() => 0); for (const n of p.tutte) for (const [f, w] of c.note[n].sfumature) v[f] += w * (rarita(c, n) + .3)
+  const t = v.reduce((a, b) => a + b, 0) || 1; v = v.map(x => x / t); profili.set(p, v); return v
+}
+/** Quanto piacciono le famiglie guardando tutte le sfumature di tutte le note, da -1 a 1. */
+export function gustoFamiglie(c: Catalogo, prove: Prova[]) {
+  const s = c.famiglie.map(() => 0), w = c.famiglie.map(() => 0)
+  for (const x of segnali(c, prove)) for (const [f, y] of c.note[x.n].sfumature) { s[f] += x.g * x.w * y; w[f] += x.w * y }
+  return s.map((x, f) => x / (w[f] + 3))
 }
 export interface NotaAmata { nome: string; v: number; piace: number; su: number; amata: boolean }
 /** Le note che ritornano nei profumi che piacciono. `chiave` unisce le varianti (vaniglia, vaniglia bourbon).
@@ -116,7 +162,7 @@ function gustoNote(c: Catalogo, prove: Prova[]) {
   for (const { n, g, w } of segnali(c, prove)) { const v = s.get(n) ?? [0, 0]; v[0] += g * w; v[1] += w; s.set(n, v) }
   return new Map([...s].map(([n, [t, k]]) => [n, t / (k + 2)]))
 }
-const rarita = (c: Catalogo, n: number) => Math.log((c.profumi.length + 1) / (c.con[n].length + 1))
+function rarita(c: Catalogo, n: number) { return Math.log((c.profumi.length + 1) / (c.con[n].length + 1)) }
 
 function pesca<T>(x: T[], peso: (t: T) => number, caso: () => number): T {
   const w = x.map(peso), tot = w.reduce((a, b) => a + b, 0); let r = caso() * tot
@@ -157,30 +203,31 @@ export function prossimo(c: Catalogo, tutte: Prova[], nonTrovati: string[], caso
     const f = pesca(presenti, k => freno(fam[k]) / (1 + fam[k].prove) ** 2, caso)
     return { profumo: pesca(base.filter(p => p.fam === f), trovabile, caso), motivo: 'scoperta' }
   }
-  const gn = gustoNote(c, tutte), lim = limiti(c, prove), male = new Set(noteMalDiTesta(c, prove))
+  const gn = gustoNote(c, tutte), gf = gustoFamiglie(c, tutte), lim = limiti(c, prove), male = new Set(noteMalDiTesta(c, prove))
   const voto = (p: Profumo) => {
     let s = 0, w = 0
     for (const n of p.tutte) { const r = rarita(c, n); s += r * (gn.get(n) ?? 0); w += r }
-    const f = fam[p.fam]
     // "Troppo dolce" non boccia la vaniglia: allontana solo i profumi dove niente la bilancia.
     const d = dolcezza(c, p), fuori = Math.max(0, d - lim.max) + Math.max(0, lim.min - d)
-    return (w ? s / w : 0) + .5 * f.media * f.prove / (f.prove + 2) - 3 * fuori - (p.tutte.some(n => male.has(n)) ? .3 : 0)
+    return (w ? s / w : 0) + .6 * profilo(c, p).reduce((t, x, f) => t + x * gf[f], 0) - 3 * fuori - (p.tutte.some(n => male.has(n)) ? .3 : 0)
   }
   const migliori = base.map(p => ({ p, v: voto(p) })).sort((a, b) => b.v - a.v).slice(0, 15)
   return { profumo: pesca(migliori, ({ p }) => trovabile(p) * freno(fam[p.fam]), caso).p, motivo: 'affine' }
 }
 
-export interface Vicino { p: Profumo; comuni: number[]; v: number }
+/** v: note in comune. aria: quanto si somigliano le miscele di famiglie, da 0 a 1. */
+export interface Vicino { p: Profumo; comuni: number[]; v: number; aria: number }
+export function aria(c: Catalogo, a: Profumo, b: Profumo) { const x = profilo(c, a), y = profilo(c, b), m = (z: number[]) => Math.sqrt(z.reduce((t, q) => t + q * q, 0)) || 1; return x.reduce((t, q, i) => t + q * y[i], 0) / m(x) / m(y) }
 function somiglianza(c: Catalogo, a: Profumo, b: Profumo): Vicino {
   const sb = new Set(b.tutte), comuni = a.tutte.filter(n => sb.has(n)), w = (x: number[]) => x.reduce((t, n) => t + rarita(c, n), 0)
   const wc = w(comuni)
-  return { p: b, comuni, v: wc / (w(a.tutte) + w(b.tutte) - wc || 1) }
+  return { p: b, comuni, v: wc / (w(a.tutte) + w(b.tutte) - wc || 1), aria: aria(c, a, b) }
 }
 export const comuni = (c: Catalogo, a: Profumo, b: Profumo) => somiglianza(c, a, b).comuni
 
 export function simili(c: Catalogo, a: Profumo, quanti: number, provati: Set<string>): Vicino[] {
   const visti = new Set([a.gruppo]), r: Vicino[] = []
-  const tutti = c.profumi.filter(p => (p.negozi >= 3 || provati.has(p.id)) && !stesso(a, p)).map(p => somiglianza(c, a, p)).filter(x => x.comuni.length > 1).sort((x, y) => y.v - x.v)
+  const tutti = c.profumi.filter(p => (p.negozi >= 3 || provati.has(p.id)) && !stesso(a, p)).map(p => somiglianza(c, a, p)).filter(x => x.comuni.length > 1).sort((x, y) => y.v + .35 * y.aria - x.v - .35 * x.aria)
   for (const x of tutti) { if (visti.has(x.p.gruppo)) continue; visti.add(x.p.gruppo); r.push(x); if (r.length === quanti) break }
   return r
 }
@@ -192,7 +239,7 @@ export function piuVicino(c: Catalogo, a: Profumo, provati: Profumo[]): Vicino |
 }
 /** L'opposto si cerca prima tra i profumi gia' sentiti, cosi' il confronto dice qualcosa. */
 export function opposto(c: Catalogo, a: Profumo, provati: Profumo[]): Vicino | null {
-  const x = provati.filter(p => p.gruppo !== a.gruppo && p.fam !== a.fam).map(p => somiglianza(c, a, p)).sort((p, q) => p.v - q.v)[0]
+  const x = provati.filter(p => p.gruppo !== a.gruppo && p.fam !== a.fam).map(p => somiglianza(c, a, p)).sort((p, q) => p.v + p.aria - q.v - q.aria)[0]
   return x && x.v < .12 ? x : null
 }
 /** Gli ingredienti che stanno piu' spesso con una nota, in volte su 100. */
