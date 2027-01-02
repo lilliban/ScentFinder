@@ -14,3 +14,8 @@ createRoot(document.getElementById('root')!).render(
     </MotionConfig>
   </StrictMode>,
 )
+
+// La copia per usarlo senza rete pesa quasi 4 MB: alla prima visita aspetta, cosi' le foto sullo schermo arrivano prima.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => {
+  setTimeout(() => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}), navigator.serviceWorker.controller ? 0 : 8000)
+})

@@ -9,6 +9,7 @@ export default defineConfig({
     // In negozio la rete spesso manca: app e dati restano sul dispositivo dopo la prima visita.
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: null,   // lo fa main.tsx, quando la pagina si e' gia' vista
       manifest: {
         name: 'ScentFinder', short_name: 'ScentFinder', lang: 'it', display: 'standalone',
         description: 'Scopri quali profumi ti piacciono, uno alla volta.',

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import { ACCORDI, accordi } from '../accordi'
 import { CONCENTRAZIONI, PAROLE } from '../parole'
-import { elenco, urlFoto, urlMini, useDati, useLargo, useScoperti } from '../contesto'
+import { elenco, urlMini, useDati, useLargo, useScoperti } from '../contesto'
 import { BoccettaStrati } from '../pezzi/Boccetta'
 import { DOLCE } from '../pezzi/comuni'
 
@@ -30,7 +30,7 @@ export function Parole() {
       <header><h1 className="t2">Le parole del profumo</h1><p className="tenue">Quello che serve per capire cosa stai annusando, e per dirlo.</p></header>
       <section><h2 className="t3">Un profumo cambia con le ore</h2>
         <div className="ore">{TEMPO.map((x, i) => <div key={x.t}>
-          <div className="durata"><motion.div style={{ marginLeft: x.da + '%', width: x.a - x.da + '%' }} initial={{ clipPath: 'inset(0 100% 0 0)' }} whileInView={{ clipPath: 'inset(0 0% 0 0)' }} viewport={{ once: true }} transition={{ delay: i * .35, duration: 1.1, ease: DOLCE }}>{x.foto.map(f => <span key={f} style={{ backgroundImage: `url(${urlFoto(f)})` }} />)}</motion.div></div>
+          <div className="durata"><motion.div style={{ marginLeft: x.da + '%', width: x.a - x.da + '%' }} initial={{ clipPath: 'inset(0 100% 0 0)' }} whileInView={{ clipPath: 'inset(0 0% 0 0)' }} viewport={{ once: true }} transition={{ delay: i * .35, duration: 1.1, ease: DOLCE }}>{x.foto.map(f => <span key={f} style={{ backgroundImage: `url(${urlMini(f)})` }} />)}</motion.div></div>
           <p style={{ '--da': x.da + '%' } as CSSProperties}><span className="nota-t">{x.t}</span> {x.testo}</p></div>)}</div>
         <p className="tenue">Per questo ti chiedo il voto tre volte: ogni voto parla di note diverse.</p></section>
       <section><h2 className="t3">Gli accordi</h2><p className="tenue">Note che insieme diventano un odore nuovo, con un nome suo.</p>
