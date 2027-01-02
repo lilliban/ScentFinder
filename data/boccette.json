@@ -25176,9 +25176,18 @@
 "armani/lightdigioiadonna": [
 "https://justparfum.it/wp-content/uploads/2025/10/Giorgio-Armani-Light-di-Gioia-Eau-de-Parfum-Donna-50-ml-7.jpg",
 "https://justparfum.it/prodotto/giorgio-armani-light-di-gioia-eau-de-parfum-donna/",
-4.55,
+5.05,
 1,
-"c42c093b"
+"c42c093b",
+[
+200,
+25,
+802,
+900,
+1000,
+255,
+0
+]
 ],
 "armani/lightdigioiaw": null,
 "armani/mania": [
@@ -25248,9 +25257,18 @@
 "armani/mywaydonna": [
 "https://justparfum.it/wp-content/uploads/2025/10/Giorgio-Armani-My-Way-Eau-de-Parfum-donna-90ml-7.jpg",
 "https://justparfum.it/prodotto/giorgio-armani-my-way-eau-de-parfum-donna/",
-6.82,
+7.32,
 1,
-"1e7710fb"
+"1e7710fb",
+[
+269,
+36,
+750,
+911,
+1000,
+255,
+0
+]
 ],
 "armani/mywayfloral": [
 "https://www.alinjazperfumes.com/wp-content/uploads/2026/01/1200-x-400-Reference-httpswww.shopify.comblogimage-sizes-46.jpg",
@@ -25594,9 +25612,18 @@
 "armani/sifioridonna": [
 "https://www.lombardiprofumerie.com/wp-content/uploads/2019/01/img_806673_1431373614272508224-e1548783432843.jpg",
 "https://www.lombardiprofumerie.com/prodotto/giorgio-armani-si-fiori-edp-donna/",
-0.27,
+0.77,
 0,
-"8ae7c71e"
+"8ae7c71e",
+[
+291,
+0,
+708,
+1000,
+1000,
+255,
+2
+]
 ],
 "armani/sigiorgioarmani33": [
 "https://cdn.shopify.com/s/files/1/0938/9280/4931/files/Armani_Si_Edp_Intense_Limited_Edition_OLD_3605522035188_Giorgio_Armani_65526aab-89bf-4fec-af8e-29df1a07d328.jpg?v=1777376997&width=500",
@@ -25649,9 +25676,18 @@
 "armani/siintensedonna": [
 "https://justparfum.it/wp-content/uploads/2025/10/Armani-Si-Intense-3-8.jpg",
 "https://justparfum.it/prodotto/giorgio-armani-si-intense/",
-3.22,
+3.72,
 1,
-"76838b0c"
+"76838b0c",
+[
+305,
+13,
+697,
+986,
+1000,
+255,
+0
+]
 ],
 "armani/siintensepourfemme2021": [
 "https://cdn.shopify.com/s/files/1/0661/0049/4406/files/xmcibucdxbhnv98waz3p_e725ccda-3e6e-4d49-b2dd-9efb4b71edff.jpg?v=1758224755&width=500",
@@ -25722,7 +25758,16 @@
 "https://justparfum.it/prodotto/armani-si-passione/",
 3.81,
 2,
-"cd3e8268"
+"cd3e8268",
+[
+305,
+8,
+683,
+977,
+1000,
+255,
+0
+]
 ],
 "armani/sipassioneeclat": [
 "https://cdn.shopify.com/s/files/1/0895/4406/5315/files/giorgio-armani-si-passione-eclat-edp-100ml.png?v=1795585075&width=500",
@@ -25793,7 +25838,16 @@
 "https://decantoperfumes.com/products/si-passione-limited-edition-2019",
 7.44,
 2,
-"57538c7f"
+"57538c7f",
+[
+363,
+125,
+636,
+875,
+1000,
+255,
+0
+]
 ],
 "armani/sipassioneredbloom": null,
 "armani/sipassioneredmaestro": [
@@ -25831,9 +25885,18 @@
 "armani/siredbloompassionedonna": [
 "https://cdn.shopify.com/s/files/1/0915/6565/4360/files/169868-202642.jpg?v=1775836965&width=500",
 "https://profumeriefusco.com/products/giorgio-armani-red-bloom-passione-eau-de-parfum-spray-donna",
-3.16,
+3.66,
 1,
-"329f4f07"
+"329f4f07",
+[
+322,
+30,
+677,
+969,
+1000,
+255,
+0
+]
 ],
 "armani/sirosesignature": [
 "https://cdn.shopify.com/s/files/1/0938/9280/4931/files/Armani_Si_Rose_Signature_Eau_de_parfum_3614271429674_Giorgio_Armani_17c0ced5-980c-432d-a9a3-6ab514a33509.jpg?v=1766866088&width=500",
@@ -35882,9 +35945,18 @@
 "boss/babe": [
 "https://cdn.shopify.com/s/files/1/1046/6892/2239/files/autieri-ps-439.jpg?v=1794308211&width=500",
 "https://profumerieautieri.it/products/boss-babe-pour-femme-eau-de-parfum-100-ml-ps-386",
-3.77,
+4.27,
 1,
-"6c7a6e4d"
+"6c7a6e4d",
+[
+0,
+41,
+1000,
+958,
+1000,
+255,
+0
+]
 ],
 "boss/bossalive": [
 "https://cdn.shopify.com/s/files/1/0938/9280/4931/files/Boss_Alive_Eau_De_Parfum_3614229371628_Hugo_Boss.jpg?v=1776693641&width=500",
@@ -36772,16 +36844,34 @@
 "boss/nuitpourfemme": [
 "https://cdn.shopify.com/s/files/1/0910/0818/products/W-7229larger.jpg?v=1570033023&width=500",
 "https://fragranceoutlet.com/products/boss-nuit-pour-femme-by-hugo-boss-for-women-eau-de-parfum-spray",
-0.9,
+1.4,
 0,
-"ef636495"
+"ef636495",
+[
+230,
+33,
+769,
+977,
+1000,
+255,
+2
+]
 ],
 "boss/nuitpourfemmeintense": [
 "https://cdn.shopify.com/s/files/1/0775/6660/7651/files/products_6524_301147965-314534400_f10b0e0c-3a30-4df1-aa7c-7ae2a62692a8.jpg?v=1797243512&width=500",
 "https://parfumgroup.de/products/hugo-boss-nuit-pour-femme-intense-eau-de-parfum",
 8.08,
 2,
-"9217a0e4"
+"9217a0e4",
+[
+405,
+108,
+597,
+891,
+1000,
+255,
+0
+]
 ],
 "boss/number1": [
 "https://www.ifragrance.pk/wp-content/uploads/2024/12/Hugo-Boss-Number-1-EDT-Perfume-for-Men-100ml.jpg",
@@ -36967,9 +37057,18 @@
 "boss/thescentabsolutedonna": [
 "https://www.lombardiprofumerie.com/wp-content/uploads/2020/07/Boss-The-Scent-Absolute.jpg",
 "https://www.lombardiprofumerie.com/prodotto/hugo-boss-the-scent-absolute-eau-de-parfum-vapo/",
-3.65,
+4.15,
 1,
-"4332e5a7"
+"4332e5a7",
+[
+205,
+138,
+802,
+916,
+661,
+255,
+0
+]
 ],
 "boss/thescentabsoluteforher": [
 "https://cdn.shopify.com/s/files/1/2042/3011/files/pp-native-square-6740355743828.jpg?v=1792605497&width=500",
@@ -37048,7 +37147,16 @@
 "https://parfume-til-kvinder.dk/vare/hugo-boss-the-scent-for-her-magnetic-30-ml-edp/",
 7.7,
 2,
-"03017348"
+"03017348",
+[
+283,
+86,
+661,
+930,
+1000,
+255,
+0
+]
 ],
 "boss/thescentforhim": [
 "https://cdn.shopify.com/s/files/1/0775/6660/7651/files/products_7124_913054299-98542633_bac1c359-ecb0-45b7-a993-df7bbd1cfa66.jpg?v=1797071094&width=500",
@@ -37087,7 +37195,16 @@
 "https://parfumgroup.de/products/hugo-boss-the-scent-le-parfum-for-her-eau-de-parfum",
 6.91,
 2,
-"5ecc24f0"
+"5ecc24f0",
+[
+319,
+116,
+683,
+886,
+1000,
+255,
+0
+]
 ],
 "boss/thescentm": [
 "https://cdn.shopify.com/s/files/1/0938/9280/4931/files/Boss_The_Scent_Edt_737052972305_Hugo_Boss_48d02f6f-d109-4609-afed-dbebf5a20755.jpg?v=1791297906&width=500",
@@ -37141,9 +37258,18 @@
 "boss/thescentprivateaccorddonna": [
 "https://www.lombardiprofumerie.com/wp-content/uploads/2023/06/img_761582_1058563614227391789-BOSS-THE-SCENT-PRIVATE-ACCORD-FOR-HER-Eau-de-Parfum-50ml-flacone-e1551197534171.jpg",
 "https://www.lombardiprofumerie.com/prodotto/hugo-boss-the-scent-private-accord-eau-de-parfum-vapo/",
-3.6,
+4.1,
 1,
-"62412b23"
+"62412b23",
+[
+261,
+100,
+736,
+1000,
+1000,
+255,
+0
+]
 ],
 "boss/thescentprivateaccordforher": [
 "https://cdn.shopify.com/s/files/1/0266/7924/6919/products/23770634306.jpg?v=1574315421&width=500",
@@ -75090,25 +75216,52 @@
 "estiara/justgold": [
 "https://cdn.shopify.com/s/files/1/0609/8937/4644/files/EstiaraJustGoldEDP100mlForWomen.jpg?v=1713107459&width=500",
 "https://fawaah.com/products/estiara-just-gold-edp-100ml-for-women",
-3.89,
+4.39,
 1,
-"72cf2db2"
+"72cf2db2",
+[
+297,
+133,
+713,
+886,
+1000,
+255,
+0
+]
 ],
 "estiara/lifespirit": null,
 "estiara/lifespiritadventure": null,
 "estiara/luxeoudbomb": [
 "https://cdn.shopify.com/s/files/1/1180/3624/files/estiara-luxe-oud-bomb-eau-de-parfum-spray-for-women-3-4-oz-100-ml-1257508755.jpg?v=1789432872&width=500",
 "https://perfume-empire.com/products/estiara-luxe-oud-bomb-eau-de-parfum-spray-for-women-3-4-oz-100-ml",
-3.58,
+4.08,
 1,
-"446f28cc"
+"446f28cc",
+[
+61,
+25,
+952,
+983,
+1000,
+255,
+0
+]
 ],
 "estiara/misscelina": [
 "https://cdn.shopify.com/s/files/1/1895/2657/products/Miss-CelinaB.jpg?v=1628235013&width=500",
 "https://perfume24x7.com/products/estiara-miss-celina-edp-for-women-100ml",
-5.69,
+6.19,
 1,
-"2149a026"
+"2149a026",
+[
+238,
+194,
+761,
+866,
+1000,
+255,
+0
+]
 ],
 "estiara/misscute": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/51ClXqkEwjL._SL1500.jpg?v=1746788028&width=500",
@@ -76581,9 +76734,18 @@
 "faan/stellaamore": [
 "https://cdn.shopify.com/s/files/1/0861/4874/3448/files/Untitleddesign_26_c9fa1bc9-7638-4a87-a138-3c240fd549b8.png?v=1758398245&width=500",
 "https://fragrancewholesalerusa.com/products/faan-stella-amore-eau-de-parfum-3-4fl-oz-women-perfume",
-3.38,
+3.88,
 1,
-"d7ac36e8"
+"d7ac36e8",
+[
+363,
+177,
+608,
+819,
+1000,
+255,
+0
+]
 ],
 "fabbricadellamusa/cristallobianco": [
 "https://cdn.shopify.com/s/files/1/0388/7287/5140/files/jhkliu.png?v=1755525490&width=500",
@@ -76659,9 +76821,18 @@
 "faconnable/pourelle": [
 "https://cdn.shopify.com/s/files/1/0525/2844/7678/files/10354976-1.jpg?v=1762460672&width=500",
 "https://fragrancerackshop.com/products/faconnable-pour-elle-eau-de-toilette-women",
-0.64,
-0,
-"f782309f"
+1.14,
+1,
+"f782309f",
+[
+549,
+256,
+724,
+809,
+1000,
+255,
+1
+]
 ],
 "faconnable/pourfemme": [
 "https://cdn.shopify.com/s/files/1/0661/0049/4406/files/l2wogt7uveo5aewltpqd_1a1f5261-ccf0-4148-86b9-bf7110123dbc.jpg?v=1758229757&width=500",
@@ -77375,9 +77546,18 @@
 "fiorucci/icyfantasy": [
 "https://cdn.shopify.com/s/files/1/0525/2844/7678/files/51xTqrEoM_L.jpg?v=1762460740&width=500",
 "https://fragrancerackshop.com/products/icy-fantasy-eau-de-toilette-women",
--1.24,
-0,
-"d0b95dac"
+-0.74,
+1,
+"d0b95dac",
+[
+551,
+115,
+959,
+987,
+1000,
+255,
+1
+]
 ],
 "flavia/ampario": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/TCB_7851_1024x1024_2f1d08c9-8d20-41e6-8db3-b9304caac73c.webp?v=1715510496&width=500",
@@ -77464,9 +77644,18 @@
 "flavia/cherryghost": [
 "https://cdn.shopify.com/s/files/1/0608/2897/5344/files/176893.png?v=1794257846&width=500",
 "https://cacheperfume.com/products/flavia-cherry-ghost-3-0-oz-edp-women",
-2.64,
+3.14,
 1,
-"d94cc1ee"
+"d94cc1ee",
+[
+358,
+152,
+633,
+838,
+1000,
+255,
+0
+]
 ],
 "flavia/cherrylust": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/shopping-2024-07-30T112322.605.webp?v=1722318900&width=500",
@@ -77560,9 +77749,18 @@
 "flavia/icon": [
 "https://cdn.shopify.com/s/files/1/0361/4575/8344/products/icon-817538.jpg?v=1635063996&width=500",
 "https://fragrancebaba.com/products/flavia-icon-perfume-for-women-eau-de-parfum",
-0.43,
-0,
-"6fa5e4a1"
+0.93,
+1,
+"6fa5e4a1",
+[
+549,
+401,
+959,
+948,
+875,
+255,
+1
+]
 ],
 "flavia/iconoud": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/TCB_7901_1024x1024_cfa72375-7c02-479e-b601-2b27bbf798d8.webp?v=1701505069&width=500",
@@ -77776,9 +77974,18 @@
 "floris/1976": [
 "https://cdn.shopify.com/s/files/1/2266/4577/products/fl1976_cd1a5f8e-ecba-4c64-8b20-0c8872292dfb.jpg?v=1641676827&width=500",
 "https://fragrancehaven.com/products/floris-1976-perfume-by-floris-eau-de-parfum-spray-for-women",
-0.16,
+0.66,
 0,
-"317832e7"
+"317832e7",
+[
+22,
+111,
+975,
+975,
+1000,
+255,
+2
+]
 ],
 "floris/arose": [
 "https://cdn.shopify.com/s/files/1/1354/4535/files/A_Rose_For_EDP_100ml_Bottle_4eb73e15-be1e-4aae-ad42-f52d922886c6.jpg?v=1756956735&width=500",
@@ -78080,7 +78287,16 @@
 "https://intenseoud.com/products/midnight-purple-for-women-eau-de-parfum-spray-100ml-3-38-oz-by-fogg",
 6.61,
 2,
-"4ef8093c"
+"4ef8093c",
+[
+322,
+105,
+677,
+941,
+1000,
+255,
+0
+]
 ],
 "fogg/xpressio": null,
 "fomowa/akatsukimelba": null,
@@ -78876,9 +79092,18 @@
 "franckboclet/married": [
 "https://cdn.shopify.com/s/files/1/0388/7287/5140/files/franck-boclet-married-extrait-de-parfum-perfume-cologne-728023.png?v=1713868660&width=500",
 "https://myperfumeshop.co.nz/products/franck-boclet-married-extrait-de-parfum",
-7.08,
+7.58,
 1,
-"924cd3b4"
+"924cd3b4",
+[
+363,
+136,
+636,
+836,
+1000,
+255,
+0
+]
 ],
 "franckolivier/bella": [
 "https://cdn.shopify.com/s/files/1/0388/7287/5140/files/franck-olivier-bella-edp-perfume-cologne-890592.png?v=1733351526&width=500",
@@ -78899,9 +79124,18 @@
 "franckolivier/bellain": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/2efb369b-f8e2-4feb-8c11-f6ed4a97fadd1698483115262FranckOlivierBellaInParisEaudeParfum75ml2.jpg?v=1746791908&width=500",
 "https://perfumepalace.in/products/franck-olivier-bella-in-paris-eau-de-parfum-75ml-for-women",
-8.8,
+9.3,
 1,
-"7421c2f7"
+"7421c2f7",
+[
+244,
+202,
+681,
+847,
+750,
+255,
+0
+]
 ],
 "franckolivier/blacktouch": [
 "https://cdn.shopify.com/s/files/1/0609/8937/4644/files/FranckOlivierBlackTouchEDT100mlforMen.jpg?v=1713177690&width=500",
@@ -78938,9 +79172,18 @@
 "franckolivier/giorgiamidnight": [
 "https://cdn.shopify.com/s/files/1/0388/7287/5140/files/franck-olivier-giorgia-midnight-edp-perfume-cologne-212532.png?v=1710966911&width=500",
 "https://myperfumeshop.com.au/products/franck-olivier-giorgia-midnight-edp",
-9.4,
+9.9,
 1,
-"bd73010b"
+"bd73010b",
+[
+313,
+111,
+686,
+833,
+1000,
+255,
+0
+]
 ],
 "franckolivier/inblack": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/6abb5c0c-bf99-4b6a-a755-2f0e3d61d2b91698484601416FranckOlivierWomenInBlackLongLastingEauDeToilette-75ml2.jpg?v=1746791842&width=500",
@@ -79221,9 +79464,18 @@
 "frapin/1270": [
 "https://cdn.shopify.com/s/files/1/2266/4577/files/frap1270.jpg?v=1789746571&width=500",
 "https://fragrancehaven.com/products/frapin-1270-perfume-by-frapin-eau-de-parfum-spray-for-women",
--1.03,
+-0.53,
 0,
-"6e3898c0"
+"6e3898c0",
+[
+22,
+113,
+980,
+969,
+1000,
+255,
+2
+]
 ],
 "frapin/1270extreme": null,
 "frapin/6hourstorio": null,
@@ -81079,9 +81331,18 @@
 "frenchavenue/rosesdemotion": [
 "https://cdn.shopify.com/s/files/1/0572/8183/9279/files/perfume-239.png?v=1742933298&width=500",
 "https://perfumenetwork.in/products/french-avenue-roses-demotion-eau-de-parfum-for-women",
-3.47,
+3.97,
 1,
-"75c2e221"
+"75c2e221",
+[
+391,
+191,
+608,
+761,
+1000,
+255,
+0
+]
 ],
 "frenchavenue/saffronelixir": [
 "https://cdn.shopify.com/s/files/1/0697/9846/1705/files/saffron-elixir-by-french-avenue.png?v=1759393042&width=500",
@@ -81810,9 +82071,18 @@
 "fujiyama/deeppurple": [
 "https://cdn.shopify.com/s/files/1/0674/9614/9209/products/fujiyama-deep-purple-edt-100ml.jpg?v=1708707959&width=500",
 "https://silkperfumes.cl/products/fujiyama-deep-purple-edp-100ml-fjym2",
-0.42,
+0.92,
 0,
-"e081b82f"
+"e081b82f",
+[
+247,
+113,
+722,
+877,
+1000,
+255,
+2
+]
 ],
 "fujiyama/elegantissimo": null,
 "fujiyama/elegantissimosilver": null,
@@ -81935,9 +82205,18 @@
 "furla/romanticadonna": [
 "https://www.leprofumeriegaetano.it/wp-content/uploads/2026/12/Senza-titolo-1.jpg",
 "https://www.leprofumeriegaetano.it/prodotto/furla-romantica-edp-donna-100ml/",
-0.17,
+0.67,
 0,
-"a64e88e4"
+"a64e88e4",
+[
+222,
+83,
+780,
+941,
+1000,
+255,
+2
+]
 ],
 "gabar/noifloat": null,
 "gabar/noiiground": null,
@@ -82140,7 +82419,16 @@
 "https://discontinuedperfumes.co.uk/products/genny-white-gold-eau-de-toilette-for-women-100-ml",
 9.16,
 2,
-"6cc336be"
+"6cc336be",
+[
+111,
+113,
+888,
+875,
+1000,
+255,
+0
+]
 ],
 "geoffreybeene/bowlinggreen": [
 "https://cdn.shopify.com/s/files/1/0121/8104/5306/products/75b4391a-aa9b-483a-8d5f-e90b2c604b94.jpg?v=1549650051&width=500",
@@ -82179,7 +82467,16 @@
 "https://rareparfum.de/products/geoffrey-beene-woman-eau-de-toilette-30ml",
 6.75,
 2,
-"c94d5660"
+"c94d5660",
+[
+402,
+155,
+663,
+930,
+1000,
+255,
+0
+]
 ],
 "geparlys/cedrebleu": [
 "https://cdn.shopify.com/s/files/1/0609/8937/4644/files/GeparlysCedreBleuEDP100mlforMen.png?v=1770809765&width=500",
@@ -82299,9 +82596,18 @@
 "ghost/anticipation": [
 "https://cdn.shopify.com/s/files/1/2439/0803/products/2648.jpg?v=1779640221&width=500",
 "https://fragrancesuae.com/products/ghost-anticipation-by-ghost-edt-50ml-for-women",
-0.35,
+0.85,
 0,
-"d9665e51"
+"d9665e51",
+[
+291,
+144,
+677,
+838,
+1000,
+254,
+2
+]
 ],
 "ghost/daydream": [
 "https://cdn.shopify.com/s/files/1/0410/6049/9620/products/57_0ec9a6f4-bf1a-40aa-aa74-0b331565eb82.jpg?v=1615894382&width=500",
@@ -82818,9 +83124,18 @@
 "giorgio/pinkspecialedition": [
 "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/shopping-2024-02-21T151828.302.webp?v=1709029844&width=500",
 "https://perfumepalace.in/products/giorgio-pink-special-edition-eau-de-parfum-100ml-for-women",
-6.6,
+7.1,
 1,
-"4db62c28"
+"4db62c28",
+[
+275,
+102,
+755,
+900,
+1000,
+255,
+0
+]
 ],
 "giorgiobeverlyhills/aire": null,
 "giorgiobeverlyhills/blue": null,
@@ -82954,7 +83269,16 @@
 "https://rareparfum.de/products/giorgio-beverly-hills-so-you-eau-de-parfum-vapo-spray-50ml",
 5.38,
 2,
-"ba8bd76e"
+"ba8bd76e",
+[
+405,
+158,
+625,
+975,
+1000,
+255,
+0
+]
 ],
 "giorgiobeverlyhills/wings": [
 "https://cdn.shopify.com/s/files/1/0550/3392/1608/files/giorgio-beverly-hills-wings-for-men-eau-de-toilette-spray-50ml-181290.jpg?v=1745221166&width=500",
@@ -83370,9 +83694,18 @@
 "givenchy/amarigedonna": [
 "https://justparfum.it/wp-content/uploads/2025/10/Givenchy-Amarige-Eau-de-Toilette-Donna-7.jpg",
 "https://justparfum.it/prodotto/givenchy-amarige-eau-de-toilette-donna/",
-3.96,
+4.46,
 1,
-"2bd09662"
+"2bd09662",
+[
+288,
+19,
+741,
+905,
+1000,
+255,
+0
+]
 ],
 "givenchy/amarigemariage": null,
 "givenchy/amarigevap": [
@@ -84020,7 +84353,16 @@
 "https://justparfum.it/prodotto/givenchy-linterdit/",
 4.71,
 2,
-"92d0013e"
+"92d0013e",
+[
+277,
+38,
+722,
+969,
+1000,
+255,
+0
+]
 ],
 "givenchy/linterditeauderouge": [
 "http://trepiprofumerie.com/cdn/shop/files/givenchy-l_interdit-eaude-parfum-rouge-125-ml_1.jpg?v=1737966527&width=500",
@@ -84076,11 +84418,20 @@
 ]
 ],
 "givenchy/linterditrougedonna": [
-"https://cdn.shopify.com/s/files/1/0557/6802/3110/products/givenchy.png?v=1649449145&width=500",
-"https://capriprofumi.it/products/givenchy-linterdit-eau-de-parfum-rouge-eau-de-parfum-donna-100ml-scatolato",
-0.53,
-0,
-"bc3e1db7"
+"https://www.leprofumeriegaetano.it/wp-content/uploads/2021/10/linterdit-givenchy-rouge.jpg",
+"https://www.leprofumeriegaetano.it/prodotto/givenchy-linterdit-rouge-edp-donna-80ml/",
+-0.02,
+1,
+"860054ad",
+[
+594,
+194,
+980,
+886,
+1000,
+255,
+1
+]
 ],
 "givenchy/linterditrougeultime": [
 "https://cdn.shopify.com/s/files/1/0807/4995/3349/products/375x50083865_bdd9bf38-78c5-4f47-b9cc-52edf7358ea8.jpg?v=1708084763&width=500",
@@ -84120,7 +84471,16 @@
 "https://justparfum.it/prodotto/givenchy-live-irresistible-eau-de-parfum-donna/",
 5.43,
 2,
-"2439d6fb"
+"2439d6fb",
+[
+400,
+38,
+633,
+936,
+1000,
+255,
+0
+]
 ],
 "givenchy/liveirresistiblerosycrush": [
 "https://cdn.shopify.com/s/files/1/0457/8767/6825/products/givenchy-live-irresistible-rosy-crush-for-women-perfume-cologne-for-women-eau-de-parfum-2-5-oz-edp-1217987818.jpg?v=1769433613&width=500",
@@ -84334,9 +84694,18 @@
 "givenchy/veryirresistibledonna": [
 "https://cdn.shopify.com/s/files/1/0586/8542/3703/files/givenchy-very-irresistible-eau-de-parfum-donna-75ml-eau-de-parfum-acque-profumeria-348316.webp?v=1746480358&width=500",
 "https://acqueprofumeria.com/products/givenchy-very-irresistible-edp-donna-75ml",
-1.75,
+2.25,
 0,
-"21e1da7f"
+"21e1da7f",
+[
+444,
+0,
+555,
+920,
+1904,
+255,
+2
+]
 ],
 "givenchy/veryirresistibleelectricrose": [
 "https://cdn.shopify.com/s/files/1/0902/4728/products/givenchyelectricrose.png?v=1543206589&width=500",
@@ -84535,7 +84904,16 @@
 "https://parfume.dk/produkt/gloria-vanderbilt-in-red-eau-de-parfum-100-ml/",
 7.85,
 2,
-"3926ce95"
+"3926ce95",
+[
+219,
+91,
+766,
+888,
+1000,
+255,
+0
+]
 ],
 "gloriavanderbilt/missvanderbilt": [
 "https://cdn.shopify.com/s/files/1/0388/7287/5140/files/heroo_41fda9a4-e467-4e0e-95ed-4dc4d45da45a.png?v=1755490002&width=500",
@@ -84865,9 +85243,18 @@
 "goutal/tenuedesoiree": [
 "https://limitedgallery.ae/wp-content/uploads/Goutal-Paris-Tenue-De-Soiree-EDP-100ml.webp",
 "https://limitedgallery.ae/product/annick-goutal-tenue-de-soiree-100ml-edp/",
-1.45,
+1.95,
 1,
-"fe186bdb"
+"fe186bdb",
+[
+247,
+66,
+941,
+938,
+1000,
+255,
+0
+]
 ],
 "goutal/vanilleexquise": [
 "https://limitedgallery.ae/wp-content/uploads/Goutal-Paris-Vanille-Exquise-EDT-Spray-100ml.webp",
@@ -85066,9 +85453,18 @@
 "grandeur/tubbeesberryblast": [
 "https://cdn.shopify.com/s/files/1/0608/2897/5344/files/184641.jpg?v=1795186485&width=500",
 "https://cacheperfume.com/products/grandeur-tubbees-berry-blast-1-7-oz-edp-women",
-1.07,
+1.57,
 0,
-"baf4cda1"
+"baf4cda1",
+[
+300,
+113,
+700,
+886,
+1000,
+255,
+2
+]
 ],
 "grandeur/tubbeesberryexplosion": [
 "https://cdn.shopify.com/s/files/1/0288/5228/9622/files/88F2EF24-5DC5-4155-876C-511918827889.jpg?v=1764032282&width=500",
@@ -85466,9 +85862,18 @@
 "gritti/damedelile": [
 "https://cdn.shopify.com/s/files/1/0336/3202/6760/products/Gritti-Dame-de-Lile-Eau-de-Parfum-Spray-82140.jpg?v=1774459623&width=500",
 "https://marcgebauer.com/products/gritti-dame-de-lile-eau-de-parfum-damenduft",
-2.06,
+2.56,
 1,
-"76060090"
+"76060090",
+[
+347,
+0,
+655,
+1000,
+1000,
+255,
+0
+]
 ],
 "gritti/decimo": [
 "https://www.luxury-perfumes.net/wp-content/uploads/2025/03/DECIMO-GRITTI-1.jpg",
@@ -85884,7 +86289,16 @@
 "https://rojadovehauteparfumerie.com/products/shem-el-nessim",
 9.36,
 2,
-"5a83efab"
+"5a83efab",
+[
+341,
+66,
+655,
+930,
+1000,
+255,
+0
+]
 ],
 "gucci/amidnightstroll": null,
 "gucci/bamboo": [
@@ -85987,9 +86401,18 @@
 "gucci/bloomdonna": [
 "https://justparfum.it/wp-content/uploads/2025/10/GucciBloom-3-8.jpg",
 "https://justparfum.it/prodotto/gucci-bloom/",
-6.27,
+6.77,
 1,
-"0cd851d7"
+"0cd851d7",
+[
+252,
+63,
+747,
+933,
+1000,
+255,
+0
+]
 ],
 "gucci/bloomintensepourfemmeintense": [
 "https://cdn.shopify.com/s/files/1/0661/0049/4406/files/shop-pf-03687-02-gucci-bloom-edp-intense---100ml--1.jpg?v=1780695477&width=500",
@@ -86398,9 +86821,18 @@
 "gucci/guiltyfemme": [
 "https://cdn.shopify.com/s/files/1/0697/7260/7796/files/Untitleddesign-2024-01-09T230604.165.png?v=1704841607&width=500",
 "https://theperfumeoutlet.co.uk/products/gucci-guilty-femme-90ml-eau-de-parfum-spray",
-1.99,
+2.49,
 0,
-"911fbcc0"
+"911fbcc0",
+[
+288,
+58,
+725,
+922,
+1000,
+255,
+2
+]
 ],
 "gucci/guiltyintense": [
 "https://cdn.shopify.com/s/files/1/0410/6049/9620/products/57_1814fda2-c389-46a4-898f-691005c3afeb.jpg?v=1744723528&width=500",
@@ -87128,9 +87560,18 @@
 "guerlain/aquaallegoriapamplelunedonna": [
 "https://justparfum.it/wp-content/uploads/2025/10/Guerlain-Aqua-Allegoria-Pamplelune-Eau-de-Toilette-Donna-7.jpg",
 "https://justparfum.it/prodotto/guerlain-aqua-allegoria-pamplelune-eau-de-toilette-donna/",
-1.7,
+2.2,
 0,
-"41e47927"
+"41e47927",
+[
+291,
+25,
+666,
+902,
+1000,
+255,
+2
+]
 ],
 "guerlain/aquaallegoriaperagranita": [
 "https://justparfum.it/wp-content/uploads/2025/10/Guerlain-Aqua-Allegoria-Pera-Granita-Eau-de-Toilette-Donna-125-ml-7.jpg",
@@ -87142,7 +87583,16 @@
 "https://www.joyprofumerie.com/prodotto/guerlain-aqua-allegoria-pera-granita-125-ml-edt-donna-2/",
 4.73,
 2,
-"045e212a"
+"045e212a",
+[
+330,
+112,
+669,
+904,
+1037,
+253,
+0
+]
 ],
 "guerlain/aquaallegoriarosarosabyguerlainforher": [
 "https://cdn.shopify.com/s/files/1/1180/3624/products/aqua-allegoria-rosa-rosa-by-guerlain-for-her-edt-4-2-oz-new-in-box-1139486844.jpg?v=1790138115&width=500",
@@ -87699,7 +88149,16 @@
 "https://parfumenligne.ca/products/guerlain-love-is-all",
 8.77,
 2,
-"a11c6d58"
+"a11c6d58",
+[
+194,
+52,
+747,
+947,
+1000,
+255,
+0
+]
 ],
 "guerlain/mahorapourfemmevintage": [
 "https://cdn.shopify.com/s/files/1/0661/0049/4406/files/kna4hqgqrz36yzqazcin_ce79b043-e5da-467d-876f-68425eef4a44.jpg?v=1758231092&width=500",
@@ -88122,11 +88581,20 @@
 ]
 ],
 "guess/1981losangelesforher": [
-"https://cdn.billigparfume.dk/products/17108/100/guess-1981-los-amngelses-for-her-100-ml-edt-1-1603725683.jpg",
-"https://parfume-til-kvinder.dk/vare/guess-1981-los-angeles-for-her-100-ml-edt/",
-2.45,
+"https://parfume.dk/wp-content/uploads/2025/06/guess-1981-los-amngelses-for-her-100-ml-edt-1-1603725683.jpg",
+"https://parfume.dk/produkt/guess-1981-los-angeles-for-her-100-ml-edt/",
+2.95,
 0,
-"d59875e0"
+"d59875e0",
+[
+238,
+63,
+758,
+936,
+1000,
+254,
+2
+]
 ],
 "guess/1981losangelesw": null,
 "guess/bellavitaparadiso": [
@@ -88559,7 +89027,16 @@
 "https://luxeperfumes.co.uk/products/guess-woman-75ml-eau-de-parfum-spray-brand-new-sealed",
 6.81,
 2,
-"243b59c1"
+"243b59c1",
+[
+336,
+66,
+675,
+930,
+1000,
+254,
+0
+]
 ],
 "gulforchid/alqasrsilver": null,
 "gulforchid/arabiannights": null,
@@ -88915,9 +89392,18 @@
 "gulforchid/silkymusk": [
 "https://cdn.shopify.com/s/files/1/0570/0891/4541/files/silky-musk-perfume-bottle-against-white-background.jpg?v=1728851891&width=500",
 "https://zaoud.it/products/silky-musk-edp",
-5.01,
+5.51,
 1,
-"93087c7d"
+"93087c7d",
+[
+347,
+202,
+652,
+797,
+800,
+255,
+0
+]
 ],
 "gulforchid/sweetcherrykiss": [
 "https://cdn.shopify.com/s/files/1/0288/5228/9622/files/8BB42802-CBA5-433A-B0F0-149508952868.jpg?v=1750377729&width=500",
@@ -89387,7 +89873,16 @@
 "https://intenseoud.com/products/hamidi-addicted-divine-red-edp-spray-120ml-4-oz-by-hamidi-elevate-your-senses-with-this-exquisite-fragrance",
 6.6,
 2,
-"5635554c"
+"5635554c",
+[
+283,
+97,
+711,
+877,
+1000,
+255,
+0
+]
 ],
 "hamidi/addictedintense": [
 "https://cdn.shopify.com/s/files/1/0127/7840/5947/files/hamidi-addicted-intense-edp-120ml-image-3.png?v=1793821563&width=500",
@@ -90888,9 +91383,18 @@
 "hermes/twillydhermeseaupoivreebyhermes": [
 "https://cdn.shopify.com/s/files/1/1180/3624/files/twilly-d-hermes-eau-poivree-by-hermes-perfume-for-women-edp-1-6-oz-new-in-box-1139912859.jpg?v=1790057952&width=500",
 "https://perfume-empire.com/products/twilly-dhermes-eau-poivree-by-hermes-perfume-for-women-edp-1-6-oz-new-in-box",
--1.72,
+-1.22,
 0,
-"70be90d9"
+"70be90d9",
+[
+2,
+161,
+1000,
+836,
+1000,
+255,
+2
+]
 ],
 "hermes/twillydrsquo": null,
 "hermes/unjardinenmediterranee": [
@@ -91566,7 +92070,16 @@
 "https://tasteperfumes.com/kvepalai/hollister-canyon-rush-for-her-eau-de-parfum-30-ml/",
 5.47,
 2,
-"dea1379f"
+"dea1379f",
+[
+275,
+69,
+725,
+930,
+1000,
+255,
+0
+]
 ],
 "hollister/canyonskyforher": [
 "https://cdn.billigparfume.dk/products/24052/100/hollister-canyon-sky-for-her-eau-de-parfum-100-ml--1-1708409044.jpg",
@@ -91660,7 +92173,16 @@
 "https://myperfumeshop.com.au/products/hollister-festival-vibes-for-her-edp",
 7.15,
 2,
-"fcdcac0d"
+"fcdcac0d",
+[
+277,
+108,
+722,
+833,
+1000,
+255,
+0
+]
 ],
 "hollister/freewave": [
 "https://cdn.shopify.com/s/files/1/0410/6049/9620/products/Untitled6_76a2349d-5493-4823-9a97-c0f37448f036.jpg?v=1659707584&width=500",
@@ -91702,7 +92224,16 @@
 "https://parfumgroup.de/products/hollister-wave-2-for-her-eau-de-parfum",
 9.01,
 2,
-"e1aceda7"
+"e1aceda7",
+[
+202,
+111,
+802,
+886,
+1000,
+255,
+0
+]
 ],
 "hollister/wavecrushforher": [
 "https://cdn.billigparfume.dk/products/33122/100/hollister-wave-crush-for-her-eau-de-parfum-50-ml-1-1792642266.jpg",
@@ -188920,7 +189451,16 @@
 "https://fragranceaura.com/products/fragrance-world-belle-celine-beauty-eau-de-parfum-3-4-oz-for-women",
 7.57,
 2,
-"94fc7708"
+"94fc7708",
+[
+311,
+16,
+686,
+983,
+1000,
+255,
+0
+]
 ],
 "world/belledolce": [
 "https://cdn.shopify.com/s/files/1/0410/6049/9620/files/9_f40e9577-1b38-4006-983c-2b54da1ae606.jpg?v=1755254683&width=500",
@@ -190139,7 +190679,16 @@
 "https://perfumeheaven.co.uk/products/friendly-lady-extreme-100ml-eau-de-parfum-fragrance-world",
 -4.15,
 0,
-"0d3a1eb5"
+"0d3a1eb5",
+[
+91,
+341,
+911,
+816,
+1000,
+205,
+2
+]
 ],
 "world/gabriellebloom": [
 "https://cdn.shopify.com/s/files/1/0695/1449/4261/files/65edc47ebaf08.jpg?v=1798455307&width=500",
@@ -190717,7 +191266,16 @@
 "https://dubaiperfumesa.co.za/products/is-intense-edp-75ml",
 8.75,
 2,
-"70254efc"
+"70254efc",
+[
+297,
+52,
+700,
+922,
+1000,
+255,
+0
+]
 ],
 "world/italianleather": null,
 "world/j": null,
@@ -193494,7 +194052,16 @@
 "https://arabmusk.eu/products/fragrance-world-white-lady-oros-100ml",
 6.47,
 2,
-"9c82530c"
+"9c82530c",
+[
+233,
+30,
+736,
+950,
+1000,
+255,
+0
+]
 ],
 "world/wildblues": null,
 "world/wuroodblancsapphire": [
